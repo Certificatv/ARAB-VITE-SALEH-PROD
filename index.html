@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parler arabe vite</title>
+<link rel='manifest' href='manifest.webmanifest'>
+<meta name='theme-color' content='#070B14'>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF2F1;--card:#fff;--ink:#12302E;--mut:#5B706E;--acc:#0F6B66;--gold:#B8860B;--line:#D3DEDC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C1B;--card:#16292800;--card:#162928;--ink:#E6F0EE;--mut:#93ABA8;--acc:#4CC2B8;--gold:#E2B94A;--line:#27403E}}
+:root[data-theme="dark"]{--bg:#0E1C1B;--card:#162928;--ink:#E6F0EE;--mut:#93ABA8;--acc:#4CC2B8;--gold:#E2B94A;--line:#27403E}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+h1{font-size:22px;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 16px}
+h2{font-size:18px;margin:22px 0 8px}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.row .ar{font-size:30px;line-height:1.4}.row .fr{text-align:left;flex:1}.row small{display:block;color:var(--mut)}
+.row b{display:block}
+button{font:inherit;cursor:pointer}
+.spk{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;color:var(--acc);flex:none}
+.spk:focus-visible,nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;padding:12px 12px;flex:none;color:var(--mut);font-size:13px}
+nav button[aria-selected=true]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:13px}
+td.ar{text-align:right;font-size:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.note{background:var(--card);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 16px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fc .ar{font-size:52px;line-height:1.5}.fc .big{font-size:22px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;margin:12px 6px 0}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.c{text-align:center}
+.bn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}.bn.ok{border-left-color:var(--acc)}
+.les{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-size:18px}.opt.ar{text-align:right;font-size:28px}.opt.good{border-color:#1E8E5A;background:rgba(30,142,90,.15)}.opt.bad{border-color:#C0392B;background:rgba(192,57,43,.12)}
+.big{font-size:22px}.big2{font-size:44px;line-height:1.5;text-align:center}.small{color:var(--mut);text-align:center}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card);color:var(--ink)}
+
+html:root:root{--bg:#070B14;--card:#0F1A2B;--ink:#E8F1F5;--mut:#8CA3B3;--acc:#19E3C0;--gold:#F2B544;--line:#1E3350;color-scheme:dark}
+body{background:radial-gradient(1200px 500px at 50% -100px,rgba(25,227,192,.14),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%2319E3C0' stroke-opacity='.09'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E"),#070B14}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(7,11,20,.9);backdrop-filter:blur(8px);position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
+.top .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#031014;background:linear-gradient(135deg,#19E3C0,#F2B544);box-shadow:0 0 18px rgba(25,227,192,.45)}
+.top b{display:block;font-family:Orbitron,system-ui,sans-serif;letter-spacing:.08em;font-size:14px}.top small{color:var(--gold);font-family:Amiri,serif;font-size:18px}
+.kente{height:6px;background:repeating-linear-gradient(90deg,#E4572E 0 16px,#F2B544 16px 32px,#2FA84F 32px 48px,#070B14 48px 54px)}
+.row,.note,.fc,table,.les,.opt,.bn{border-color:rgba(25,227,192,.22);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.row .ar,.fc .ar,td.ar,.big2.ar,.opt.ar{color:#FBE7B0;text-shadow:0 0 14px rgba(242,181,68,.25)}
+.btn{background:linear-gradient(135deg,#19E3C0,#2B8CFF);color:#031014;font-weight:700;box-shadow:0 0 18px rgba(25,227,192,.35)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.chip[aria-pressed=true]{color:#031014}
+h1{letter-spacing:.02em}h2{color:var(--gold)}
+.les{border-left:4px solid var(--acc)}.spk{border-color:rgba(25,227,192,.5)}
+nav{background:rgba(10,18,32,.96);border-top:1px solid rgba(25,227,192,.3)}
+</style></head><body>
+<header class='top'><div class='logo'>✦</div><div><b>PARLER ARABE VITE</b><small>تَكَلَّمِ الْعَرَبِيَّةَ بِسُرْعَةٍ</small></div></header><div class='kente'></div>
+<main id="app"></main>
+<nav id="nav" role="tablist"></nav>
+<script>
+const MOTS_PRON=[["أَنَا","ana","moi / je"],["أَنْتَ","anta","toi (homme)"],["أَنْتِ","anti","toi (femme)"],["هُوَ","huwa","lui / il"],["هِيَ","hiya","elle"],["نَحْنُ","nahnu","nous"],["أَنْتُمْ","antum","vous"],["هُمْ","hum","eux / ils"]];
+const PHRASES=[["السَّلَامُ عَلَيْكُمْ","as-salâmu ʿalaykum","La paix soit sur vous"],["وَعَلَيْكُمُ السَّلَامُ","wa ʿalaykumu s-salâm","Et sur vous la paix"],["كَيْفَ حَالُكَ؟","kayfa hâluka ?","Comment vas-tu ?"],["الْحَمْدُ لِلَّهِ","al-ḥamdu lillâh","Grâce à Dieu (ça va)"],["شُكْرًا","shukran","Merci"],["مِنْ فَضْلِكَ","min faḍlika","S’il te plaît"],["مَا اسْمُكَ؟","mâ ismuka ?","Quel est ton nom ?"],["اِسْمِي ...","ismî ...","Mon nom est ..."],["أَيْنَ ...؟","ayna ... ?","Où est ... ?"],["كَمِ الثَّمَنُ؟","kami th-thaman ?","Combien ça coûte ?"],["لَا أَفْهَمُ","lâ afham","Je ne comprends pas"],["أُرِيدُ ...","urîdu ...","Je veux ..."],["نَعَمْ","naʿam","Oui"],["لَا","lâ","Non"],["مَعَ السَّلَامَةِ","maʿa s-salâma","Au revoir"]];
+const MOTS=[["كِتَابٌ","kitâb","livre"],["بَيْتٌ","bayt","maison"],["مَاءٌ","mâʾ","eau"],["طَعَامٌ","ṭaʿâm","nourriture"],["عَمَلٌ","ʿamal","travail"],["مَسْجِدٌ","masjid","mosquée"],["سَيَّارَةٌ","sayyâra","voiture"],["صَدِيقٌ","ṣadîq","ami"],["مَدِينَةٌ","madîna","ville"],["وَقْتٌ","waqt","temps"],["مَاذَا","mâdhâ","quoi"],["مَتَى","matâ","quand"],["لِمَاذَا","limâdhâ","pourquoi"],["كَيْفَ","kayfa","comment"],["مَنْ","man","qui"],["هَلْ","hal","est-ce que (question oui/non)"]];
+const VERBES={"كَتَبَ":{fr:"écrire",pa:["كَتَبْتُ","كَتَبْتَ","كَتَبْتِ","كَتَبَ","كَتَبَتْ","كَتَبْنَا","كَتَبْتُمْ","كَتَبُوا"],pr:["أَكْتُبُ","تَكْتُبُ","تَكْتُبِينَ","يَكْتُبُ","تَكْتُبُ","نَكْتُبُ","تَكْتُبُونَ","يَكْتُبُونَ"]},
+"ذَهَبَ":{fr:"aller",pa:["ذَهَبْتُ","ذَهَبْتَ","ذَهَبْتِ","ذَهَبَ","ذَهَبَتْ","ذَهَبْنَا","ذَهَبْتُمْ","ذَهَبُوا"],pr:["أَذْهَبُ","تَذْهَبُ","تَذْهَبِينَ","يَذْهَبُ","تَذْهَبُ","نَذْهَبُ","تَذْهَبُونَ","يَذْهَبُونَ"]},
+"تَكَلَّمَ":{fr:"parler",pa:["تَكَلَّمْتُ","تَكَلَّمْتَ","تَكَلَّمْتِ","تَكَلَّمَ","تَكَلَّمَتْ","تَكَلَّمْنَا","تَكَلَّمْتُمْ","تَكَلَّمُوا"],pr:["أَتَكَلَّمُ","تَتَكَلَّمُ","تَتَكَلَّمِينَ","يَتَكَلَّمُ","تَتَكَلَّمُ","نَتَكَلَّمُ","تَتَكَلَّمُونَ","يَتَكَلَّمُونَ"]},
+"فَهِمَ":{fr:"comprendre",pa:["فَهِمْتُ","فَهِمْتَ","فَهِمْتِ","فَهِمَ","فَهِمَتْ","فَهِمْنَا","فَهِمْتُمْ","فَهِمُوا"],pr:["أَفْهَمُ","تَفْهَمُ","تَفْهَمِينَ","يَفْهَمُ","تَفْهَمُ","نَفْهَمُ","تَفْهَمُونَ","يَفْهَمُونَ"]},
+"عَمِلَ":{fr:"travailler / faire",pa:["عَمِلْتُ","عَمِلْتَ","عَمِلْتِ","عَمِلَ","عَمِلَتْ","عَمِلْنَا","عَمِلْتُمْ","عَمِلُوا"],pr:["أَعْمَلُ","تَعْمَلُ","تَعْمَلِينَ","يَعْمَلُ","تَعْمَلُ","نَعْمَلُ","تَعْمَلُونَ","يَعْمَلُونَ"]},
+"شَرِبَ":{fr:"boire",pa:["شَرِبْتُ","شَرِبْتَ","شَرِبْتِ","شَرِبَ","شَرِبَتْ","شَرِبْنَا","شَرِبْتُمْ","شَرِبُوا"],pr:["أَشْرَبُ","تَشْرَبُ","تَشْرَبِينَ","يَشْرَبُ","تَشْرَبُ","نَشْرَبُ","تَشْرَبُونَ","يَشْرَبُونَ"]},
+"كَانَ":{fr:"être (passé / futur)",pa:["كُنْتُ","كُنْتَ","كُنْتِ","كَانَ","كَانَتْ","كُنَّا","كُنْتُمْ","كَانُوا"],pr:["أَكُونُ","تَكُونُ","تَكُونِينَ","يَكُونُ","تَكُونُ","نَكُونُ","تَكُونُونَ","يَكُونُونَ"]},
+"أَرَادَ":{fr:"vouloir",pa:["أَرَدْتُ","أَرَدْتَ","أَرَدْتِ","أَرَادَ","أَرَادَتْ","أَرَدْنَا","أَرَدْتُمْ","أَرَادُوا"],pr:["أُرِيدُ","تُرِيدُ","تُرِيدِينَ","يُرِيدُ","تُرِيدُ","نُرِيدُ","تُرِيدُونَ","يُرِيدُونَ"]},
+"قَالَ":{fr:"dire",pa:["قُلْتُ","قُلْتَ","قُلْتِ","قَالَ","قَالَتْ","قُلْنَا","قُلْتُمْ","قَالُوا"],pr:["أَقُولُ","تَقُولُ","تَقُولِينَ","يَقُولُ","تَقُولُ","نَقُولُ","تَقُولُونَ","يَقُولُونَ"]},
+"أَكَلَ":{fr:"manger",pa:["أَكَلْتُ","أَكَلْتَ","أَكَلْتِ","أَكَلَ","أَكَلَتْ","أَكَلْنَا","أَكَلْتُمْ","أَكَلُوا"],pr:["آكُلُ","تَأْكُلُ","تَأْكُلِينَ","يَأْكُلُ","تَأْكُلُ","نَأْكُلُ","تَأْكُلُونَ","يَأْكُلُونَ"]}};
+const POSS=[["كِتَابِي","mon livre"],["كِتَابُكَ","ton livre (m)"],["كِتَابُكِ","ton livre (f)"],["كِتَابُهُ","son livre (à lui)"],["كِتَابُهَا","son livre (à elle)"],["كِتَابُنَا","notre livre"],["كِتَابُكُمْ","votre livre"],["كِتَابُهُمْ","leur livre"]];
+const EXTRA={"Nombres":[["صِفْرٌ","ṣifr","0"],["وَاحِدٌ","wâḥid","1"],["اِثْنَانِ","ithnân","2"],["ثَلَاثَةٌ","thalâtha","3"],["أَرْبَعَةٌ","arbaʿa","4"],["خَمْسَةٌ","khamsa","5"],["سِتَّةٌ","sitta","6"],["سَبْعَةٌ","sabʿa","7"],["ثَمَانِيَةٌ","thamâniya","8"],["تِسْعَةٌ","tisʿa","9"],["عَشَرَةٌ","ʿashara","10"],["عِشْرُونَ","ʿishrûn","20"],["مِائَةٌ","mi’a","100"],["أَلْفٌ","alf","1000"]],
+"Jours":[["الْأَحَدُ","al-aḥad","dimanche"],["الْاِثْنَيْنِ","al-ithnayn","lundi"],["الثُّلَاثَاءُ","ath-thulâthâ’","mardi"],["الْأَرْبِعَاءُ","al-arbiʿâ’","mercredi"],["الْخَمِيسُ","al-khamîs","jeudi"],["الْجُمُعَةُ","al-jumuʿa","vendredi"],["السَّبْتُ","as-sabt","samedi"],["الْيَوْمَ","al-yawm","aujourd’hui"],["غَدًا","ghadan","demain"],["أَمْسِ","amsi","hier"]],
+"Famille":[["أَبٌ","ab","père"],["أُمٌّ","umm","mère"],["أَخٌ","akh","frère"],["أُخْتٌ","ukht","sœur"],["اِبْنٌ","ibn","fils"],["بِنْتٌ","bint","fille"],["زَوْجٌ","zawj","mari"],["زَوْجَةٌ","zawja","épouse"],["جَدٌّ","jadd","grand-père"],["جَدَّةٌ","jadda","grand-mère"]],
+"Couleurs":[["أَبْيَضُ","abyaḍ","blanc"],["أَسْوَدُ","aswad","noir"],["أَحْمَرُ","aḥmar","rouge"],["أَزْرَقُ","azraq","bleu"],["أَخْضَرُ","akhḍar","vert"],["أَصْفَرُ","aṣfar","jaune"]],
+"Chantier":[["عَامِلٌ","ʿâmil","ouvrier"],["شَرِكَةٌ","sharika","entreprise"],["أَمَانٌ","amân","sécurité"],["خَطَرٌ","khaṭar","danger"],["خُوذَةٌ","khûdha","casque"],["سُلَّمٌ","sullam","échelle"],["أَدَوَاتٌ","adawât","outils"],["اِنْتَبِهْ","intabih","attention !"]],
+"Verbes (il a ...)":[["أَكَلَ","akala","il a mangé"],["نَامَ","nâma","il a dormi"],["جَاءَ","jâ’a","il est venu"],["رَأَى","ra’â","il a vu"],["سَمِعَ","samiʿa","il a entendu"],["أَعْطَى","aʿṭâ","il a donné"],["أَخَذَ","akhadha","il a pris"],["قَالَ","qâla","il a dit"],["دَخَلَ","dakhala","il est entré"],["خَرَجَ","kharaja","il est sorti"]]};
+let sub="Nombres";
+EXTRA["Survie"]=[["أَيْنَ الْحَمَّامُ؟","ayna l-ḥammâm ?","Où sont les toilettes ?"],["أَنَا جَائِعٌ","ana jâ’iʿ","J’ai faim"],["أَنَا عَطْشَانُ","ana ʿaṭshân","J’ai soif"],["أَنَا مُتْعَبٌ","ana mutʿab","Je suis fatigué"],["سَاعِدْنِي","sâʿidnî","Aide-moi"],["تَكَلَّمْ بِبُطْءٍ","takallam bi-buṭ’","Parle lentement"],["أَعِدْ مِنْ فَضْلِكَ","aʿid min faḍlika","Répète, s’il te plaît"],["مَا مَعْنَى هَذَا؟","mâ maʿnâ hâdhâ ?","Que veut dire ceci ?"],["أَتَكَلَّمُ قَلِيلًا","atakallamu qalîlan","Je parle un peu"],["إِنْ شَاءَ اللَّهُ","in shâ’ Allâh","Si Dieu le veut"]];
+EXTRA["Adjectifs"]=[["جَيِّدٌ","jayyid","bon"],["سَيِّئٌ","sayyi’","mauvais"],["جَدِيدٌ","jadîd","nouveau"],["قَدِيمٌ","qadîm","vieux"],["كَبِيرٌ","kabîr","grand"],["صَغِيرٌ","ṣaghîr","petit"],["قَرِيبٌ","qarîb","proche"],["بَعِيدٌ","baʿîd","loin"],["سَرِيعٌ","sarîʿ","rapide"],["سَهْلٌ","sahl","facile"],["صَعْبٌ","ṣaʿb","difficile"],["غَالٍ","ghâlin","cher"],["رَخِيصٌ","rakhîṣ","bon marché"]];
+EXTRA["Lieux"]=[["سُوقٌ","sûq","marché"],["مُسْتَشْفًى","mustashfan","hôpital"],["شَارِعٌ","shâriʿ","rue"],["مَطْعَمٌ","maṭʿam","restaurant"],["فُنْدُقٌ","funduq","hôtel"],["مَطَارٌ","maṭâr","aéroport"],["طَرِيقٌ","ṭarîq","route"],["يَمِينٌ","yamîn","droite"],["يَسَارٌ","yasâr","gauche"],["مُسْتَقِيمٌ","mustaqîm","tout droit"]];
+EXTRA["Nourriture"]=[["خُبْزٌ","khubz","pain"],["لَحْمٌ","laḥm","viande"],["سَمَكٌ","samak","poisson"],["أَرُزٌّ","aruzz","riz"],["فَاكِهَةٌ","fâkiha","fruit"],["شَايٌ","shây","thé"],["قَهْوَةٌ","qahwa","café"],["مِلْحٌ","milḥ","sel"]];
+EXTRA["Temps"]=[["صَبَاحٌ","ṣabâḥ","matin"],["مَسَاءٌ","masâ’","soir"],["لَيْلٌ","layl","nuit"],["سَاعَةٌ","sâʿa","heure"],["أُسْبُوعٌ","usbûʿ","semaine"],["شَهْرٌ","shahr","mois"],["سَنَةٌ","sana","année"],["الْآنَ","al-ân","maintenant"],["قَبْلَ","qabla","avant"],["بَعْدَ","baʿda","après"]];
+EXTRA["Voyage"]=[["جَوَازُ السَّفَرِ","jawâzu s-safar","passeport"],["تَأْشِيرَةٌ","ta’shîra","visa"],["تَذْكِرَةٌ","tadhkira","billet"],["حَقِيبَةٌ","ḥaqîba","valise"],["طَائِرَةٌ","ṭâ’ira","avion"],["قِطَارٌ","qiṭâr","train"],["حَافِلَةٌ","ḥâfila","bus"],["مَحَطَّةٌ","maḥaṭṭa","gare / station"],["غُرْفَةٌ","ghurfa","chambre"],["حَجْزٌ","ḥajz","réservation"],["أُرِيدُ تَذْكِرَةً إِلَى ...","urîdu tadhkiratan ilâ ...","Je veux un billet pour ..."]];
+EXTRA["Santé"]=[["رَأْسٌ","ra’s","tête"],["عَيْنٌ","ʿayn","œil"],["أُذُنٌ","udhun","oreille"],["يَدٌ","yad","main"],["رِجْلٌ","rijl","jambe / pied"],["بَطْنٌ","baṭn","ventre"],["ظَهْرٌ","ẓahr","dos"],["قَلْبٌ","qalb","cœur"],["طَبِيبٌ","ṭabîb","médecin"],["دَوَاءٌ","dawâ’","médicament"],["حُمَّى","ḥummâ","fièvre"],["أَنَا مَرِيضٌ","ana marîḍ","Je suis malade"],["عِنْدِي أَلَمٌ فِي رَأْسِي","ʿindî alam fî ra’sî","J’ai mal à la tête"],["أَحْتَاجُ إِلَى طَبِيبٍ","aḥtâju ilâ ṭabîb","J’ai besoin d’un médecin"]];
+EXTRA["Religion"]=[["اللَّهُ","Allâh","Dieu"],["قُرْآنٌ","qur’ân","Coran"],["صَلَاةٌ","ṣalâ","prière"],["وُضُوءٌ","wuḍû’","ablutions"],["صَوْمٌ","ṣawm","jeûne"],["زَكَاةٌ","zakât","aumône légale"],["حَجٌّ","ḥajj","pèlerinage"],["دُعَاءٌ","duʿâ’","invocation"],["تَوْبَةٌ","tawba","repentir"],["بِسْمِ اللَّهِ","bismi llâh","Au nom de Dieu"],["سُبْحَانَ اللَّهِ","subḥâna llâh","Gloire à Dieu"],["مَا شَاءَ اللَّهُ","mâ shâ’a llâh","Ce que Dieu a voulu"],["جَزَاكَ اللَّهُ خَيْرًا","jazâka llâhu khayran","Que Dieu te récompense"],["بَارَكَ اللَّهُ فِيكَ","bâraka llâhu fîk","Que Dieu te bénisse"]];
+const ADV=[["Annexion (idafa)",[["كِتَابُ الْمُعَلِّمِ","kitâbu l-muʿallim","le livre du professeur : 1er mot sans ال ni tanwîn"],["بَابُ الْبَيْتِ","bâbu l-bayt","la porte de la maison"]]],["Le duel (2 choses)",[["كِتَابَانِ","kitâbân","deux livres"],["مُعَلِّمَانِ","muʿallimân","deux enseignants"]]],["Comparatif et superlatif",[["أَكْبَرُ","akbar","plus grand"],["أَجْمَلُ","ajmal","plus beau"],["الْأَكْبَرُ","al-akbar","le plus grand"]]],["Relative : qui / que",[["الرَّجُلُ الَّذِي يَعْمَلُ هُنَا","ar-rajulu lladhî yaʿmalu hunâ","l’homme qui travaille ici (féminin : الَّتِي)"]]],["Le passif",[["كُتِبَ الْكِتَابُ","kutiba l-kitâb","le livre a été écrit"],["يُكْتَبُ","yuktabu","il est écrit"]]],["La racine et ses dérivés (ك ت ب)",[["كَاتِبٌ","kâtib","celui qui écrit"],["مَكْتُوبٌ","maktûb","écrit"],["مَكْتَبٌ","maktab","bureau (lieu)"],["كِتَابَةٌ","kitâba","l’écriture (nom verbal)"]]],["Les formes du verbe",[["دَرَّسَ","darrasa","Forme II : enseigner (faire étudier)"],["سَاعَدَ","sâʿada","Forme III : aider"],["أَرْسَلَ","arsala","Forme IV : envoyer"],["تَعَلَّمَ","taʿallama","Forme V : apprendre"],["اِجْتَمَعَ","ijtamaʿa","Forme VIII : se réunir"],["اِسْتَخْدَمَ","istakhdama","Forme X : utiliser"]]],["Condition, cause, liens",[["إِذَا ذَهَبْتَ سَأَذْهَبُ مَعَكَ","idhâ dhahabta sa-adhhabu maʿaka","si tu y vas, j’irai avec toi"],["إِنَّ الْعَمَلَ صَعْبٌ","inna l-ʿamala ṣaʿb","en vérité, le travail est difficile"],["لَكِنْ","lâkin","mais"],["لِأَنَّ","li’anna","parce que"],["ثُمَّ","thumma","puis"],["أَوْ","aw","ou"]]]];
+const GR_ETRE=[["أَنَا طَالِبٌ","ana ṭâlib","Je suis étudiant (pas de verbe)"],["لَسْتُ طَالِبًا","lastu ṭâliban","Je ne suis pas étudiant"],["كُنْتُ طَالِبًا","kuntu ṭâliban","J’étais étudiant"],["سَأَكُونُ هُنَا","sa-akûnu hunâ","Je serai ici"],["عِنْدِي سَيَّارَةٌ","ʿindî sayyâra","J’ai une voiture"],["عِنْدَكَ","ʿindaka","tu as (m)"],["عِنْدَكِ","ʿindaki","tu as (f)"],["عِنْدَهُ","ʿindahu","il a"],["عِنْدَهَا","ʿindahâ","elle a"],["عِنْدَنَا","ʿindanâ","nous avons"],["عِنْدَكُمْ","ʿindakum","vous avez"],["عِنْدَهُمْ","ʿindahum","ils ont"],["لَيْسَ عِنْدِي مَاءٌ","laysa ʿindî mâ’","Je n’ai pas d’eau"],["هُنَاكَ مُشْكِلَةٌ","hunâka mushkila","Il y a un problème"]];
+const GR_DEM=[["هَذَا","hâdhâ","ce / ceci (m)"],["هَذِهِ","hâdhihi","cette / ceci (f)"],["ذَلِكَ","dhâlika","cela (m)"],["تِلْكَ","tilka","cela (f)"],["هَذَا كِتَابٌ","hâdhâ kitâb","C’est un livre"],["هَذِهِ سَيَّارَةٌ","hâdhihi sayyâra","C’est une voiture"]];
+const GR_PREP=[["فِي","fî","dans / à"],["مِنْ","min","de / depuis"],["إِلَى","ilâ","vers / à"],["عَلَى","ʿalâ","sur"],["مَعَ","maʿa","avec"],["عَنْ","ʿan","à propos de"],["أَذْهَبُ إِلَى الْعَمَلِ","adhhabu ilâ l-ʿamal","Je vais au travail"],["الْكِتَابُ عَلَى الْمَكْتَبِ","al-kitâbu ʿalâ l-maktab","Le livre est sur le bureau"]];
+const GR_PLUR=[["مُعَلِّمُونَ","muʿallimûn","enseignants (masc. régulier : ـُونَ)"],["مُعَلِّمَاتٌ","muʿallimât","enseignantes (fém. régulier : ـَاتٌ)"],["كُتُبٌ","kutub","livres (pluriel irrégulier de كِتَابٌ)"],["بُيُوتٌ","buyût","maisons (de بَيْتٌ)"],["أَوْلَادٌ","awlâd","garçons / enfants (de وَلَدٌ)"]];
+const GR_ADJ=[["بَيْتٌ كَبِيرٌ","bayt kabîr","une grande maison : l’adjectif suit le nom"],["الْبَيْتُ الْكَبِيرُ","al-bayt al-kabîr","la grande maison : ال sur les deux"],["سَيَّارَةٌ جَدِيدَةٌ","sayyâra jadîda","une voiture neuve : accord au féminin"]];
+const GR_VERB=[["اُكْتُبْ","uktub","Écris ! (impératif)"],["اِذْهَبْ","idhhab","Va !"],["تَعَالَ","taʿâla","Viens !"],["اِجْلِسْ","ijlis","Assieds-toi !"],["لَا تَذْهَبْ","lâ tadhhab","Ne va pas ! (interdiction)"],["سَأَذْهَبُ غَدًا","sa-adhhabu ghadan","J’irai demain (سَ + présent = futur)"],["أُرِيدُ أَنْ أَتَكَلَّمَ","urîdu an atakallama","Je veux parler (أَنْ + verbe)"],["أَسْتَطِيعُ أَنْ أَعْمَلَ","astaṭîʿu an aʿmala","Je peux travailler"]];
+const DIAL=[["Rencontre",[["السَّلَامُ عَلَيْكُمْ","as-salâmu ʿalaykum","A : La paix sur vous"],["وَعَلَيْكُمُ السَّلَامُ، كَيْفَ حَالُكَ؟","wa ʿalaykumu s-salâm, kayfa hâluka ?","B : Et sur vous la paix, comment vas-tu ?"],["الْحَمْدُ لِلَّهِ، وَأَنْتَ؟","al-ḥamdu lillâh, wa anta ?","A : Ça va, et toi ?"],["بِخَيْرٍ، مَا اسْمُكَ؟","bi-khayr, mâ ismuka ?","B : Bien, quel est ton nom ?"],["اِسْمِي أَحْمَد","ismî Aḥmad","A : Je m’appelle Ahmad"]]],["Au marché",[["كَمِ الثَّمَنُ؟","kami th-thaman ?","A : Combien ça coûte ?"],["الثَّمَنُ عَشَرَةٌ","ath-thaman ʿashara","B : Le prix est 10"],["غَالٍ، مِنْ فَضْلِكَ أَقَلَّ","ghâlin, min faḍlika aqall","A : Cher, moins s’il te plaît"],["حَسَنًا، شُكْرًا","ḥasanan, shukran","B : D’accord, merci"]]],["Sur le chantier",[["أَيْنَ الْخُوذَةُ؟","ayna l-khûdha ?","A : Où est le casque ?"],["هِيَ هُنَا","hiya hunâ","B : Elle est ici"],["اِنْتَبِهْ، خَطَرٌ!","intabih, khaṭar !","B : Attention, danger !"],["لَا أَفْهَمُ، تَكَلَّمْ بِبُطْءٍ","lâ afham, takallam bi-buṭ’","A : Je ne comprends pas, parle lentement"]]]];
+DIAL.push(["Voyage",[["أُرِيدُ تَذْكِرَةً إِلَى هُنَاكَ","urîdu tadhkiratan ilâ hunâka","A : Je veux un billet pour là-bas"],["كَمْ سَاعَةً؟","kam sâʿatan ?","A : Combien d’heures ?"],["ثَلَاثُ سَاعَاتٍ","thalâthu sâʿât","B : Trois heures"]]],["Chez le médecin",[["أَيْنَ الْأَلَمُ؟","ayna l-alam ?","A : Où est la douleur ?"],["فِي بَطْنِي","fî baṭnî","B : Dans mon ventre"],["خُذْ هَذَا الدَّوَاءَ","khudh hâdhâ d-dawâ’","A : Prends ce médicament"]]]);
+const $=s=>document.querySelector(s);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function rows(list){return list.map((x,i)=>`<div class="row"><button class="spk" aria-label="Écouter" data-s="${x[0]}">🔊</button><div class="fr"><b>${x[1]}</b><small>${x[2]}</small></div><span class="ar">${x[0]}</span></div>`).join("")}
+let verbe="كَتَبَ",tense="pa";
+const VIEWS={
+start(){return `<h1>Parler arabe vite</h1><p class="sub">Tu sais déjà lire avec les voyelles : ici, on passe à la compréhension et à la parole.</p>
+<div class="note"><b>Ton plan en 6 étapes</b> · débutant : 1 à 3 · intermédiaire : 4 à 6 · avancé : onglet Avancé<br>1. Pronoms et phrases utiles<br>2. Verbes : passé et présent (6 verbes)<br>3. Grammaire de base<br>4. Mots : nombres, jours, famille, couleurs, chantier<br>5. Dialogues à répéter à voix haute<br>6. Cartes de révision chaque jour<br><b>Conseil :</b> 15 minutes par jour, à voix haute, valent mieux que 2 heures une fois par semaine.</div>
+<h2>Les 8 pronoms</h2>${rows(MOTS_PRON)}<div class="note">Les mots se lisent comme dans le Coran : tu peux déjà prononcer chaque ligne en arabe. Le bouton 🔊 utilise la voix de ton téléphone, si elle est installée.</div>`},
+phrases(){return `<h1>Phrases utiles</h1><p class="sub">À dire tout de suite.</p>${rows(PHRASES)}<h2>Mots à connaître</h2>${rows(MOTS)}`},
+verbes(){const v=VERBES[verbe];return `<h1>Conjugaison</h1><p class="sub">Un verbe arabe change au début ou à la fin selon la personne.</p>
+<div class="tabs">${Object.keys(VERBES).map(k=>`<button class="chip" aria-pressed="${k==verbe}" data-v="${k}">${k} · ${VERBES[k].fr}</button>`).join("")}</div>
+<div class="tabs"><button class="chip" aria-pressed="${tense=="pa"}" data-t="pa">Passé</button><button class="chip" aria-pressed="${tense=="pr"}" data-t="pr">Présent</button></div>
+<table><tr><th>Personne</th><th></th><th class="ar" style="text-align:right">الفعل</th></tr>${MOTS_PRON.map((p,i)=>`<tr><td>${p[1]}<br><small style="color:var(--mut)">${p[2]}</small></td><td><button class="spk" aria-label="Écouter" data-s="${v[tense][i]}">🔊</button></td><td class="ar">${p[0]} ${v[tense][i]}</td></tr>`).join("")}</table>
+<div class="note">Le passé se forme avec une terminaison (ـتُ = je, ـتَ = tu). Le présent se forme avec un préfixe (أَ = je, نَ = nous, يَ = il).</div>`},
+grammaire(){return `<h1>Grammaire de base</h1>
+<h2>1. Pas de verbe « être »</h2><div class="row"><div class="fr"><b>Le garçon est grand</b></div><span class="ar">الْوَلَدُ كَبِيرٌ</span></div><div class="row"><div class="fr"><b>Je suis étudiant</b></div><span class="ar">أَنَا طَالِبٌ</span></div>
+<h2>2. Le mot « le / la » : ال</h2><p>On ajoute ال devant le nom : كِتَابٌ (un livre) devient الْكِتَابُ (le livre). Devant certaines lettres (ت ث د ذ ر ز س ش ص ض ط ظ ل ن), le ل ne se prononce pas : الشَّمْسُ se dit ash-shams.</p>
+<h2>3. Le féminin</h2><div class="row"><div class="fr"><b>طَالِبٌ → طَالِبَةٌ</b><small>étudiant → étudiante : on ajoute ة</small></div><span class="ar">طَالِبَةٌ</span></div>
+<h2>4. Le possessif : une terminaison collée au nom</h2>${rows(POSS.map(p=>[p[0],p[0],p[1]]))}
+<h2>5. La négation</h2><div class="row"><div class="fr"><b>Je ne comprends pas</b><small>لَا + présent</small></div><span class="ar">لَا أَفْهَمُ</span></div><div class="row"><div class="fr"><b>Il n’est pas venu</b><small>لَمْ + présent (sens passé)</small></div><span class="ar">لَمْ يَأْتِ</span></div>
+<h2>6. Poser une question</h2><p>Mets هَلْ au début d’une phrase pour une question oui/non : هَلْ أَنْتَ طَالِبٌ؟ (Es-tu étudiant ?)</p>
+<h2>7. « Être » et « avoir »</h2><div class="note">Au présent, pas de verbe « être » : on met les deux mots côte à côte. Pour « avoir », on dit « chez moi » : عِنْدَ + pronom. Pour le passé et le futur, on utilise كَانَ (onglet Verbes).</div>${rows(GR_ETRE)}
+<h2>8. Ceci / cela</h2>${rows(GR_DEM)}
+<h2>9. Petits mots de lieu</h2>${rows(GR_PREP)}
+<h2>10. Pluriel</h2>${rows(GR_PLUR)}<div class="note">Les pluriels irréguliers s’apprennent avec le mot : retiens toujours singulier + pluriel.</div>
+<h2>11. L’adjectif</h2>${rows(GR_ADJ)}
+<h2>12. Ordre, futur, vouloir, pouvoir</h2>${rows(GR_VERB)}`},
+avance(){return `<h1>Niveau avancé</h1><p class="sub">Quand les bases sont solides : construire des phrases plus riches.</p>${ADV.map(d=>`<h2>${d[0]}</h2>${rows(d[1])}`).join("")}`},
+plus(){return `<h1>Vocabulaire</h1><p class="sub">Choisis un thème.</p><div class="tabs">${Object.keys(EXTRA).map(k=>`<button class="chip" aria-pressed="${k==sub}" data-x="${k}">${k}</button>`).join("")}</div>${rows(EXTRA[sub])}`},
+dialogues(){return `<h1>Dialogues</h1><p class="sub">Écoute, répète, puis cache la traduction et redis la phrase.</p>${DIAL.map(d=>`<h2>${d[0]}</h2>${rows(d[1])}`).join("")}`},
+cartes(){return `<div id="fc"></div>`}};
+let deck=[...MOTS_PRON,...PHRASES,...MOTS,...Object.values(EXTRA).flat()],score={ok:0,no:0},cur=null,shown=false;
+function card(){const f=$("#fc");if(!f)return;if(!cur)cur=deck[Math.floor(Math.random()*deck.length)];
+f.innerHTML=`<h1>Cartes de révision</h1><p class="sub">Bien : ${score.ok} · À revoir : ${score.no}</p><div class="fc"><div class="big">${cur[2]}</div>${shown?`<div class="ar">${cur[0]}</div><div>${cur[1]}</div><div><button class="spk" data-s="${cur[0]}" aria-label="Écouter">🔊</button></div>`:""}</div>
+<div class="c">${shown?`<button class="btn" data-r="1">Je savais</button><button class="btn alt" data-r="0">À revoir</button>`:`<button class="btn" data-show>Voir la réponse</button>`}</div>`}
+const TABS=[["start","Départ"],["phrases","Phrases"],["verbes","Verbes"],["grammaire","Grammaire"],["avance","Avancé"],["plus","Mots"],["dialogues","Dialogues"],["cartes","Cartes"]];
+let tab="start";
+function render(){$("#nav").innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t[0]==tab}" data-tab="${t[0]}">${t[1]}</button>`).join("");$("#app").innerHTML=VIEWS[tab]();if(tab=="cartes")card()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+if(t.dataset.tab){tab=t.dataset.tab;render();scrollTo(0,0)}
+else if(t.dataset.s)say(t.dataset.s);
+else if(t.dataset.x){sub=t.dataset.x;render()}
+else if(t.dataset.v){verbe=t.dataset.v;render()}
+else if(t.dataset.t){tense=t.dataset.t;render()}
+else if("show" in t.dataset){shown=true;card()}
+else if(t.dataset.r!==undefined){score[t.dataset.r=="1"?"ok":"no"]++;cur=null;shown=false;card()}});
+render();
+</script>
+<script>
+const TRIAL_DAYS=7,PRIX='7 500 FCFA',WA='242065044732',NUM='06 504 47 32',SECRET='R89fiYly0NrgWpPN',PIN='681220';
+const mem={};
+const ST={get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return mem[k]??null},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
+if(!ST.get('ar_t0'))ST.set('ar_t0',String(Date.now()));
+let uid=ST.get('ar_uid');
+if(!uid){uid=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');ST.set('ar_uid',uid)}
+const mk=u=>{let h1=0xdeadbeef,h2=0x41c6ce57;const s=u+SECRET+'|v2';for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);const x=(4294967296*(2097151&h2)+(h1>>>0)).toString(36).toUpperCase().padStart(10,'0').slice(-8);return x.slice(0,4)+'-'+x.slice(4)};
+const prem=()=>ST.get('ar_prem')===mk(uid);
+const left=()=>TRIAL_DAYS*864e5-(Date.now()-Number(ST.get('ar_t0')));
+const locked=()=>!prem()&&left()<=0;
+let prog={};try{prog=JSON.parse(ST.get('ar_prog')||'{}')}catch(e){}
+let xp=Number(ST.get('ar_xp'))||0,LS=null,streak=Number(ST.get('ar_st'))||0;
+function streakTick(){const d=new Date().toDateString();if(ST.get('ar_day')===d)return;const y=new Date(Date.now()-864e5).toDateString();streak=(ST.get('ar_day')===y?streak:0)+1;ST.set('ar_day',d);ST.set('ar_st',String(streak))}
+const curStreak=()=>{const d=ST.get('ar_day');return d===new Date().toDateString()||d===new Date(Date.now()-864e5).toDateString()?streak:0};
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const P={pron:MOTS_PRON,phr1:PHRASES.slice(0,8),phr2:PHRASES.slice(8),mots:MOTS,nb:EXTRA.Nombres,fam:EXTRA.Famille,col:EXTRA.Couleurs,jr:EXTRA.Jours,sv:EXTRA.Survie,etre:GR_ETRE,dem:[...GR_DEM,...GR_PREP],adj:[...EXTRA.Adjectifs,...GR_ADJ],lieu:EXTRA.Lieux,nour:EXTRA.Nourriture,tps:EXTRA.Temps,plur:GR_PLUR,ord:GR_VERB,voy:EXTRA.Voyage,san:EXTRA['Santé'],rel:EXTRA.Religion,ch:EXTRA.Chantier,poss:POSS.map(p=>[p[0],p[0],p[1]])};
+const ALL=Object.values(P).flat();
+const mkL=(t,i,s)=>s.startsWith('c:')?{t,i,k:'c',v:s.split(':')[1],tn:s.split(':')[2]}:{t,i,pool:P[s]};
+const LV=[['Niveau 1 · Débutant',[
+['Les pronoms','8 petits mots pour dire qui parle : moi, toi, lui, elle… Ils servent dans toutes les phrases.','pron'],
+['Saluer','Une salutation a une réponse fixe : à السَّلَامُ عَلَيْكُمْ on répond وَعَلَيْكُمُ السَّلَامُ.','phr1'],
+['Phrases utiles','Des phrases pour chaque jour : demander, remercier, dire oui ou non.','phr2'],
+['Les nombres','Apprends de 0 à 10, puis 20, 100 et 1000. Dis-les à voix haute.','nb'],
+['La famille','Père, mère, frère, sœur… des mots très fréquents.','fam'],
+['Les couleurs','Ces mots sont des adjectifs : ils se placent après le nom.','col'],
+['Les jours','En arabe, la semaine commence le dimanche.','jr'],
+['Mots du quotidien','Des noms simples. La terminaison ـٌ veut dire « un / une ».','mots'],
+['Se faire aider','Les phrases qui sauvent : j’ai faim, répète, aide-moi.','sv']]],
+['Niveau 2 · Élémentaire',[
+['Être et avoir','Pas de verbe « être » au présent : أَنَا طَالِبٌ = « moi étudiant ». Pour « avoir » : عِنْدِي = « chez moi ».','etre'],
+['Ceci, cela, où ?','هَذَا veut dire « ceci ». Les petits mots فِي، مِنْ، إِلَى، عَلَى situent les choses.','dem'],
+['Les adjectifs','L’adjectif se place après le nom et s’accorde : سَيَّارَةٌ جَدِيدَةٌ.','adj'],
+['Les lieux','Pour demander ton chemin : marché, hôpital, rue, droite, gauche.','lieu'],
+['Manger et boire','Du vocabulaire pour le restaurant et le marché.','nour'],
+['Le temps','Matin, soir, semaine, mois, avant, après.','tps'],
+['Écrire au passé','Au passé, la fin du verbe change selon la personne : كَتَبْتُ = j’ai écrit.','c:كَتَبَ:pa'],
+['Aller au présent','Au présent, le début du verbe change : أَذْهَبُ = je vais.','c:ذَهَبَ:pr']]],
+['Niveau 3 · Intermédiaire',[
+['Tous les verbes au passé','Même règle pour tous : on garde la racine et on change la fin.','c:*:pa'],
+['Tous les verbes au présent','Même règle : on change le début (أَ، تَ، يَ، نَ).','c:*:pr'],
+['« Être » au passé','كَانَ sert à dire « j’étais » : كُنْتُ طَالِبًا = j’étais étudiant.','c:كَانَ:pa'],
+['Ordre, futur, vouloir','سَ + présent = futur. أُرِيدُ أَنْ + verbe = je veux…','ord'],
+['Le pluriel','Pluriels réguliers (ـُونَ، ـَاتٌ) et pluriels irréguliers à apprendre par cœur.','plur'],
+['Mon, ton, son','Une terminaison collée au nom : ـِي = mon, ـكَ = ton, ـهُ = son.','poss'],
+['Voyage','Billet, valise, gare, chambre : tout pour voyager.','voy'],
+['Santé','Dire où tu as mal et demander un médecin.','san'],
+['Expressions religieuses','Des expressions que l’on entend tous les jours.','rel'],
+['Au travail','Les mots de la sécurité et du travail.','ch']]]];
+const LEVELS=LV.map(([n,a])=>({n,ls:a.map(x=>mkL(...x))}));
+DIAL.push(['Au restaurant',[['أُرِيدُ مَاءً وَخُبْزًا، مِنْ فَضْلِكَ','urîdu mâ’an wa khubzan, min faḍlika','A : Je veux de l’eau et du pain, s’il te plaît'],['حَاضِرٌ. هَلْ تُرِيدُ شَايًا؟','ḥâḍir. hal turîdu shâyan ?','B : Tout de suite. Veux-tu du thé ?'],['نَعَمْ، شُكْرًا. كَمِ الْحِسَابُ؟','naʿam, shukran. kami l-ḥisâb ?','A : Oui, merci. C’est combien ?'],['الْحِسَابُ خَمْسَةُ آلَافٍ','al-ḥisâbu khamsatu âlâf','B : L’addition fait cinq mille']]],
+['Demander son chemin',[['عَفْوًا، أَيْنَ السُّوقُ؟','ʿafwan, ayna s-sûq ?','A : Excusez-moi, où est le marché ?'],['اِذْهَبْ مُسْتَقِيمًا ثُمَّ يَمِينًا','idhhab mustaqîman thumma yamînan','B : Va tout droit puis à droite'],['هَلْ هُوَ بَعِيدٌ؟','hal huwa baʿîd ?','A : Est-ce loin ?'],['لَا، هُوَ قَرِيبٌ','lâ, huwa qarîb','B : Non, c’est proche']]],
+['Faire connaissance',[['مَا اسْمُكَ وَمِنْ أَيْنَ أَنْتَ؟','mâ ismuka wa min ayna anta ?','A : Comment t’appelles-tu et d’où viens-tu ?'],['اِسْمِي كَرِيمٌ، أَنَا مِنْ إِفْرِيقِيَا','ismî karîm, ana min ifrîqiyâ','B : Je m’appelle Karim, je viens d’Afrique'],['مَاذَا تَعْمَلُ؟','mâdhâ taʿmalu ?','A : Que fais-tu comme travail ?'],['أَعْمَلُ فِي شَرِكَةٍ','aʿmalu fî sharika','B : Je travaille dans une entreprise']]],
+['Au téléphone',[['أَلُو، مَنْ يَتَكَلَّمُ؟','alô, man yatakallamu ?','A : Allô, qui parle ?'],['أَنَا صَدِيقُكَ، هَلْ أَنْتَ فِي الْبَيْتِ؟','ana ṣadîquka, hal anta fi l-bayt ?','B : C’est ton ami, es-tu à la maison ?'],['لَا، أَنَا فِي الْعَمَلِ الْآنَ','lâ, ana fi l-ʿamal al-ân','A : Non, je suis au travail maintenant'],['حَسَنًا، سَأَتَّصِلُ بَعْدَ سَاعَةٍ','ḥasanan, sa-attaṣilu baʿda sâʿa','B : D’accord, j’appellerai dans une heure']]],
+['À l’hôtel',[['عِنْدِي حَجْزٌ بِاسْمِ أَحْمَدَ','ʿindî ḥajz bismi Aḥmad','A : J’ai une réservation au nom d’Ahmad'],['أَهْلًا وَسَهْلًا، هَذِهِ غُرْفَتُكَ','ahlan wa sahlan, hâdhihi ghurfatuka','B : Bienvenue, voici ta chambre'],['هَلْ يُوجَدُ إِنْتَرْنِتٌ؟','hal yûjadu intirnit ?','A : Y a-t-il internet ?'],['نَعَمْ، مَجَّانًا','naʿam, majjânan','B : Oui, gratuit']]]);
+const allD=DIAL.flatMap(d=>d[1]);
+DIAL.forEach(d=>LEVELS[2].ls.push({t:'Dialogue : '+d[0],i:'Lis le dialogue à voix haute avec le bouton 🔊, puis réponds aux questions.',pool:d[1],all:allD}));
+const allA=ADV.flatMap(g=>g[1]);
+LEVELS.push({n:'Niveau 4 · Avancé',ls:ADV.map(g=>({t:g[0],i:'Lis les exemples lentement, puis teste-toi.',pool:g[1],all:allA}))});
+const flat=LEVELS.flatMap(l=>l.ls);flat.forEach((l,k)=>l.id='L'+k);
+function qsFor(l){
+ if(l.k==='c'){const ks=l.v==='*'?Object.keys(VERBES):[l.v],qs=[];
+  for(let n=0;n<8;n++){const vk=ks[Math.floor(Math.random()*ks.length)],V=VERBES[vk],i=Math.floor(Math.random()*8),f=V[l.tn],d=shuf([...new Set(f.filter(x=>x!==f[i]))]).slice(0,3);
+   qs.push({p:`<div class='small'>${V.fr} · ${l.tn==='pa'?'passé':'présent'}</div><div class='ar big2'>${vk}</div><div class='c'>Pour : <span class='ar' style='font-size:26px'>${MOTS_PRON[i][0]}</span> (${MOTS_PRON[i][2]})</div>`,ar:1,o:shuf([f[i],...d]),a:f[i]})}
+  return qs}
+ const pool=l.pool,all=l.all||ALL,items=shuf(pool),len=items.length,n=Math.min(8,len*2),qs=[];
+ for(let k=0;k<n;k++){const it=items[k%len],fwd=len>=8?k%2===0:k<len;
+  const o=shuf([it,...shuf(all.filter(x=>x[2]!==it[2]&&x[0]!==it[0])).slice(0,3)]);
+  qs.push(fwd?{p:`<div class='ar big2'>${it[0]}</div>`,s:it[0],o:o.map(x=>x[2]),a:it[2]}:{p:`<div class='big c'>${it[2]}</div>`,ar:1,o:o.map(x=>x[0]),a:it[0]})}
+ return shuf(qs)}
+function fin(){const L=LS,p=L.ok/L.qs.length;L.stars=p>=.9?3:p>=.7?2:p>=.5?1:0;L.st='end';xp+=L.ok*10;streakTick();ST.set('ar_xp',String(xp));if(L.stars>(prog[L.l.id]||0)){prog[L.l.id]=L.stars;ST.set('ar_prog',JSON.stringify(prog))}}
+function convRows(l){return l.v==='*'?`<div class='note'>Les tableaux complets sont dans l’onglet Verbes.</div>`:rows(MOTS_PRON.map((p,i)=>[VERBES[l.v][l.tn][i],p[0]+' · '+p[1],p[2]]))}
+function lessonView(){const l=LS.l;
+ if(LS.st==='intro')return `<button class='chip' data-st='back'>← Parcours</button><h1>${l.t}</h1><div class='note'>${l.i}</div>${l.k==='c'?convRows(l):rows(l.pool)}<div class='c'><button class='btn' data-st='go'>Commencer l’exercice</button></div>`;
+ if(LS.st==='end'){const s=LS.stars,nx=flat[flat.indexOf(l)+1];return `<h1>${s?'Bravo !':'Presque !'}</h1><p class='sub'>${LS.ok} / ${LS.qs.length} bonnes réponses · +${LS.ok*10} XP</p><div class='big2'>${'⭐'.repeat(s)||'—'}</div><p class='c'>${s?'Leçon validée.':'Il faut au moins 50 % pour valider. Relis la leçon et réessaie.'}</p><div class='c'>${s&&nx?`<button class='btn' data-st='nl'>Leçon suivante</button>`:''}<button class='btn alt' data-st='go'>Recommencer</button><button class='btn alt' data-st='back'>Parcours</button></div>`}
+ const q=LS.qs[LS.i],a=LS.sel!==null;
+ return `<div class='bar'><i style='width:${LS.i/LS.qs.length*100}%'></i></div>${q.p}${q.s?`<div class='c'><button class='spk' data-s='${q.s}' aria-label='Écouter'>🔊</button></div>`:''}<div style='margin-top:14px'>${q.o.map((o,k)=>`<button class='opt ${q.ar?'ar':''} ${a&&o===q.a?'good':a&&k===LS.sel?'bad':''}' data-opt='${k}' ${a?'disabled':''}>${o}</button>`).join('')}</div>${a?`<p class='c'><b>${q.o[LS.sel]===q.a?'Correct !':'Réponse : '}</b> ${q.o[LS.sel]===q.a?'':q.a}</p><div class='c'><button class='btn' data-st='next'>Continuer</button></div>`:''}`}
+VIEWS.parcours=()=>{if(LS)return lessonView();const nx=flat.find(l=>!prog[l.id]);return `<h1>Ton parcours</h1><p class='sub'>🔥 ${curStreak()} jour(s) · ${xp} XP · ${Object.keys(prog).length} leçons validées sur ${flat.length}. Commence où tu veux : 👉 = prochaine leçon conseillée.</p>`+LEVELS.map(lv=>`<h2>${lv.n} <small style='color:var(--mut)'>${lv.ls.filter(l=>prog[l.id]).length}/${lv.ls.length}</small></h2>`+lv.ls.map(l=>{const s=prog[l.id]||0;return `<button class='les' data-les='${l.id}'><span>${s?'⭐'.repeat(s):l===nx?'👉':'▶'}</span><b>${l.t}</b></button>`}).join('')).join('')};
+VIEWS.premium=()=>{if(prem())return `<h1>Premium actif ⭐</h1><p class='sub'>Merci ! Tout le contenu est débloqué.</p>`;const d=Math.max(0,Math.ceil(left()/864e5));
+ return `<h1>Version Premium</h1><p class='sub'>${d>0?'Il te reste '+d+' jour(s) d’essai gratuit.':'Ton essai gratuit est terminé.'}</p><div class='note'><b>1. Paie ${PRIX}</b> par MTN Mobile Money (MTN Monnaie) au numéro :<div class='big2'>${NUM}</div>République du Congo</div><div class='note'><b>2. Envoie ta preuve de paiement</b><input id='pn' placeholder='Ton nom'><input id='pt' placeholder='Numéro qui a payé' inputmode='tel'><input id='px' placeholder='ID de la transaction (dans le SMS)'><button class='btn' data-pf='1'>Envoyer sur WhatsApp</button></div><div class='note'><b>3. Entre ton code d’activation</b><br><small>Ton identifiant : <b>${uid}</b></small> <button class='chip' data-cp='1'>Copier</button><input id='cd' placeholder='Code reçu' autocapitalize='characters'><button class='btn' data-act='1'>Activer Premium</button><p id='msg'></p></div><p class='c'><small>Besoin d’aide ? <a href='https://wa.me/${WA}' style='color:var(--acc)'>Contacte-nous sur WhatsApp</a></small></p>`};
+function adminView(){return `<h1>Espace propriétaire</h1><p class='sub'>Génère le code d’activation d’un client.</p><input id='ap' type='password' placeholder='Code PIN'><input id='au' placeholder='Identifiant du client'><button class='btn' data-gen='1'>Générer le code</button><h2 id='ao'></h2>`}
+function banner(){if(prem())return `<div class='bn ok'>⭐ Premium actif</div>`;const d=Math.max(0,Math.ceil(left()/864e5));return d>0?`<div class='bn'>Essai gratuit : ${d} jour(s) restant(s) · <button class='chip' data-tab='premium'>Passer Premium</button></div>`:''}
+TABS.unshift(['parcours','Parcours']);TABS.push(['premium','Premium']);tab='parcours';
+function render(){
+ if(location.hash==='#expire'){ST.set('ar_t0',String(Date.now()-8*864e5));history.replaceState(null,'',location.pathname)}
+ $('#nav').innerHTML=TABS.map(t=>`<button role='tab' aria-selected='${t[0]===tab}' data-tab='${t[0]}'>${t[1]}</button>`).join('');
+ let h;const free=tab==='start'||tab==='premium';
+ if(location.hash==='#audio')h=audioView();
+ else if(location.hash==='#admin')h=adminView();
+ else if(locked()&&!free)h=`<div class='note'><b>Ton essai gratuit est terminé.</b> Passe en Premium pour continuer.</div>`+VIEWS.premium();
+ else h=VIEWS[tab]();
+ $('#app').innerHTML=banner()+h;
+ if($('#fc'))card()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,g=s=>(($(s)||{}).value||'').trim();
+ if(d.tab&&(location.hash==='#admin'||location.hash==='#audio'))history.replaceState(null,'',location.pathname);
+ if(d.les){LS={l:flat.find(x=>x.id===d.les),st:'intro'};render();scrollTo(0,0)}
+ else if(d.st){if(d.st==='go'){LS.st='q';LS.qs=qsFor(LS.l);LS.i=0;LS.ok=0;LS.sel=null}else if(d.st==='back')LS=null;else if(d.st==='next'){LS.i++;LS.sel=null;if(LS.i>=LS.qs.length)fin()}else if(d.st==='nl'){const nx=flat[flat.indexOf(LS.l)+1];LS=nx?{l:nx,st:'intro'}:null}render();scrollTo(0,0)}
+ else if(d.opt!==undefined&&LS&&LS.st==='q'&&LS.sel===null){const q=LS.qs[LS.i];LS.sel=Number(d.opt);if(q.o[LS.sel]===q.a)LS.ok++;render();const sp=q.ar?q.a:q.s;if(sp)say(sp)}
+ else if(d.pf){const lines=['Bonjour, j’ai payé '+PRIX+' pour Parler arabe vite Premium.','Nom : '+g('#pn'),'Numéro : '+g('#pt'),'ID transaction : '+g('#px'),'Mon identifiant : '+uid];window.open('https://wa.me/'+WA+'?text='+lines.map(encodeURIComponent).join('%0A'),'_blank')}
+ else if(d.act){const c=g('#cd').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c===mk(uid).replace('-','')){ST.set('ar_prem',mk(uid));render()}else $('#msg').textContent='Code incorrect. Vérifie et réessaie.'}
+ else if(d.cp){try{navigator.clipboard.writeText(uid)}catch(e){}toast('Identifiant copié')}
+ else if(d.gen){$('#ao').textContent=g('#ap')===PIN?mk(g('#au').toUpperCase()):'PIN incorrect'}
+},true);
+let VC=null;
+function pickV(){try{VC=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
+pickV();try{speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;background:#0F1A2B;color:#fff;border:1px solid #19E3C0;border-radius:12px;padding:12px;z-index:20;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none'},5000)}
+function say(t){
+ const msg='Le son ne démarre pas. Ouvre le lien de l’application dans Chrome, vérifie le volume et la voix arabe (Réglages > Langue > Synthèse vocale).';
+ const fb=()=>{try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t));a.onerror=()=>toast(msg);const p=a.play();if(p&&p.catch)p.catch(()=>toast(msg))}catch(e){toast(msg)}};
+ if(!('speechSynthesis' in window)){fb();return}
+ try{
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  pickV();const u=new SpeechSynthesisUtterance(t);
+  if(VC){u.voice=VC;u.lang=VC.lang}else u.lang='ar-SA';
+  u.rate=.85;u.volume=1;let ok=false;
+  u.onstart=()=>{ok=true};u.onerror=()=>{if(!ok)fb()};
+  setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fb()}},60);
+  setTimeout(()=>{if(!ok&&!speechSynthesis.speaking)fb()},2500);
+ }catch(e){fb()}}
+function audioView(){let v=[];try{v=speechSynthesis.getVoices()}catch(e){}return `<h1>Test audio</h1><div class='note'>Synthèse vocale : ${'speechSynthesis' in window?'oui':'NON'}<br>Voix trouvées : ${v.length}<br>Voix arabes : ${v.filter(x=>/^ar/i.test(x.lang)).map(x=>x.name+' ('+x.lang+')').join(', ')||'aucune'}<br>Navigateur : ${navigator.userAgent.slice(0,110)}</div><div class='c'><button class='btn' data-s='السَّلَامُ عَلَيْكُمْ'>🔊 Tester le son</button></div>`}
+addEventListener('hashchange',render);
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();
+</script></body></html>
