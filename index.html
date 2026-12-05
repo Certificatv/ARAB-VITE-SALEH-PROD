@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savoir d’Or · Langues</title>
+<link rel='manifest' href='manifest.webmanifest'>
+<meta name='theme-color' content='#130D08'>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF2F1;--card:#fff;--ink:#12302E;--mut:#5B706E;--acc:#0F6B66;--gold:#B8860B;--line:#D3DEDC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C1B;--card:#16292800;--card:#162928;--ink:#E6F0EE;--mut:#93ABA8;--acc:#4CC2B8;--gold:#E2B94A;--line:#27403E}}
+:root[data-theme="dark"]{--bg:#0E1C1B;--card:#162928;--ink:#E6F0EE;--mut:#93ABA8;--acc:#4CC2B8;--gold:#E2B94A;--line:#27403E}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+h1{font-size:22px;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 16px}
+h2{font-size:18px;margin:22px 0 8px}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.row .ar{font-size:30px;line-height:1.4}.row .fr{text-align:left;flex:1}.row small{display:block;color:var(--mut)}
+.row b{display:block}
+button{font:inherit;cursor:pointer}
+.spk{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;color:var(--acc);flex:none}
+.spk:focus-visible,nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;padding:12px 12px;flex:none;color:var(--mut);font-size:13px}
+nav button[aria-selected=true]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:13px}
+td.ar{text-align:right;font-size:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.note{background:var(--card);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 16px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fc .ar{font-size:52px;line-height:1.5}.fc .big{font-size:22px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;margin:12px 6px 0}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.c{text-align:center}
+.bn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}.bn.ok{border-left-color:var(--acc)}
+.les{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-size:18px}.opt.ar{text-align:right;font-size:28px}.opt.good{border-color:#1E8E5A;background:rgba(30,142,90,.15)}.opt.bad{border-color:#C0392B;background:rgba(192,57,43,.12)}
+.big{font-size:22px}.big2{font-size:44px;line-height:1.5;text-align:center}.small{color:var(--mut);text-align:center}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card);color:var(--ink)}
+
+html:root:root{--bg:#070B14;--card:#0F1A2B;--ink:#E8F1F5;--mut:#8CA3B3;--acc:#19E3C0;--gold:#F2B544;--line:#1E3350;color-scheme:dark}
+body{background:radial-gradient(1200px 500px at 50% -100px,rgba(25,227,192,.14),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%2319E3C0' stroke-opacity='.09'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E"),#070B14}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(7,11,20,.9);backdrop-filter:blur(8px);position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
+.top .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#031014;background:linear-gradient(135deg,#19E3C0,#F2B544);box-shadow:0 0 18px rgba(25,227,192,.45)}
+.top b{display:block;font-family:Orbitron,system-ui,sans-serif;letter-spacing:.08em;font-size:14px}.top small{color:var(--gold);font-family:Amiri,serif;font-size:18px}
+.kente{height:6px;background:repeating-linear-gradient(90deg,#E4572E 0 16px,#F2B544 16px 32px,#2FA84F 32px 48px,#070B14 48px 54px)}
+.row,.note,.fc,table,.les,.opt,.bn{border-color:rgba(25,227,192,.22);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.row .ar,.fc .ar,td.ar,.big2.ar,.opt.ar{color:#FBE7B0;text-shadow:0 0 14px rgba(242,181,68,.25)}
+.btn{background:linear-gradient(135deg,#19E3C0,#2B8CFF);color:#031014;font-weight:700;box-shadow:0 0 18px rgba(25,227,192,.35)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.chip[aria-pressed=true]{color:#031014}
+h1{letter-spacing:.02em}h2{color:var(--gold)}
+.les{border-left:4px solid var(--acc)}.spk{border-color:rgba(25,227,192,.5)}
+nav{background:rgba(10,18,32,.96);border-top:1px solid rgba(25,227,192,.3)}
+
+html:root:root{--bg:#130D08;--card:#21160E;--ink:#F6EAD2;--mut:#B9A27E;--acc:#E0A526;--gold:#F2C14E;--line:#4A3416;color-scheme:dark}
+body{background:linear-gradient(180deg,rgba(224,165,38,.12),transparent 280px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 20 L12 4 L24 20 L36 4 L48 20' fill='none' stroke='%23E0A526' stroke-opacity='.10' stroke-width='2'/%3E%3C/svg%3E"),#130D08}
+.top{background:rgba(19,13,8,.94)}
+.top .logo{color:#1A0F05;background:linear-gradient(135deg,#F6D57A,#C98A12);box-shadow:0 0 18px rgba(224,165,38,.45);font-size:24px}
+.top b{color:var(--gold)}.top small{color:var(--mut);font-family:system-ui,sans-serif;font-size:12px}
+.kente{background:repeating-linear-gradient(90deg,#B3261E 0 14px,#E0A526 14px 28px,#1F7A3A 28px 42px,#130D08 42px 50px)}
+.row,.note,.fc,table,.les,.opt,.bn{border-color:rgba(224,165,38,.28);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.row .ar,.fc .ar,td.ar,.big2.ar,.opt.ar{color:#FFE3A0;text-shadow:0 0 14px rgba(242,193,78,.25)}
+.btn{background:linear-gradient(135deg,#F6D57A,#C98A12);color:#1A0F05;box-shadow:0 0 18px rgba(224,165,38,.3)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:none}
+.chip[aria-pressed=true]{background:var(--acc);color:#1A0F05;border-color:var(--acc)}
+h2{color:var(--gold)}.les{border-left-color:var(--acc)}.spk{border-color:rgba(224,165,38,.5);color:var(--acc)}
+nav{background:rgba(26,17,10,.97);border-top:1px solid rgba(224,165,38,.35)}
+.tl{font-size:20px;font-weight:700;color:#FFE3A0}
+.sig{text-transform:uppercase;text-align:center;font-size:11px;letter-spacing:.14em;color:rgba(185,162,126,.55);padding:6px 0 18px}
+
+.btn,.top .logo{background:linear-gradient(135deg,var(--gold),var(--acc))}
+.btn{color:var(--onacc,#1A0F05)}.btn.alt{background:transparent;color:var(--ink)}.chip[aria-pressed=true]{color:var(--onacc,#1A0F05)}
+select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card);color:var(--ink)}
+.bub{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:94%;line-height:1.45}.bub.u{background:var(--acc);color:var(--onacc,#111);margin-left:auto}.bub.a{background:var(--card);border:1px solid var(--line)}
+html:not([data-th='or']) .top{background:var(--bg)}html:not([data-th='or']) nav{background:var(--card)}
+html:not([data-th='or']) body{background:var(--bg)}
+html[data-th='nuit']:root:root{--bg:#070B14;--card:#0F1A2B;--ink:#E8F1F5;--mut:#8CA3B3;--acc:#19E3C0;--gold:#7FB0FF;--line:#1E3350;--onacc:#031014}
+html[data-th='foret']:root:root{--bg:#0B1A12;--card:#12281B;--ink:#E6F3E8;--mut:#93B49B;--acc:#3DDC84;--gold:#F2C14E;--line:#1F4A31;--onacc:#04150B}
+html[data-th='rubis']:root:root{--bg:#17090C;--card:#2A1015;--ink:#F8E6E8;--mut:#C69AA0;--acc:#FF5A6E;--gold:#FFC857;--line:#5A2330;--onacc:#1A0508}
+html[data-th='jour']:root:root{--bg:#F7F3EA;--card:#FFFFFF;--ink:#1B1409;--mut:#6E5D3F;--acc:#B07A06;--gold:#8A5A00;--line:#E3D6B8;--onacc:#FFFFFF;color-scheme:light}
+html[data-th='jour'] .row .ar,html[data-th='jour'] .fc .ar,html[data-th='jour'] td.ar,html[data-th='jour'] .big2.ar,html[data-th='jour'] .opt.ar,html[data-th='jour'] .tl{color:#5A3B00;text-shadow:none}
+html[data-th='jour'] .row,html[data-th='jour'] .note,html[data-th='jour'] .fc,html[data-th='jour'] .les,html[data-th='jour'] .opt{box-shadow:0 2px 10px rgba(80,60,20,.12)}
+</style></head><body>
+<header class='top'><div class='logo'>◈</div><div><b>SAVOIR D’OR</b><small>Arabe · Anglais · Portugais</small></div><button class='chip' data-lang='pick' style='margin-left:auto'>🌐 Langue</button><button class='chip' data-tab='reglages' aria-label='Réglages'>⚙️</button></header><div class='kente'></div>
+<main id="app"></main>
+<div class='sig'>© 2026 · Saléh Production</div>
+<nav id="nav" role="tablist"></nav>
+<script>
+const MOTS_PRON=[["أَنَا","ana","moi / je"],["أَنْتَ","anta","toi (homme)"],["أَنْتِ","anti","toi (femme)"],["هُوَ","huwa","lui / il"],["هِيَ","hiya","elle"],["نَحْنُ","nahnu","nous"],["أَنْتُمْ","antum","vous"],["هُمْ","hum","eux / ils"]];
+const PHRASES=[["السَّلَامُ عَلَيْكُمْ","as-salâmu ʿalaykum","La paix soit sur vous"],["وَعَلَيْكُمُ السَّلَامُ","wa ʿalaykumu s-salâm","Et sur vous la paix"],["كَيْفَ حَالُكَ؟","kayfa hâluka ?","Comment vas-tu ?"],["الْحَمْدُ لِلَّهِ","al-ḥamdu lillâh","Grâce à Dieu (ça va)"],["شُكْرًا","shukran","Merci"],["مِنْ فَضْلِكَ","min faḍlika","S’il te plaît"],["مَا اسْمُكَ؟","mâ ismuka ?","Quel est ton nom ?"],["اِسْمِي ...","ismî ...","Mon nom est ..."],["أَيْنَ ...؟","ayna ... ?","Où est ... ?"],["كَمِ الثَّمَنُ؟","kami th-thaman ?","Combien ça coûte ?"],["لَا أَفْهَمُ","lâ afham","Je ne comprends pas"],["أُرِيدُ ...","urîdu ...","Je veux ..."],["نَعَمْ","naʿam","Oui"],["لَا","lâ","Non"],["مَعَ السَّلَامَةِ","maʿa s-salâma","Au revoir"]];
+const MOTS=[["كِتَابٌ","kitâb","livre"],["بَيْتٌ","bayt","maison"],["مَاءٌ","mâʾ","eau"],["طَعَامٌ","ṭaʿâm","nourriture"],["عَمَلٌ","ʿamal","travail"],["مَسْجِدٌ","masjid","mosquée"],["سَيَّارَةٌ","sayyâra","voiture"],["صَدِيقٌ","ṣadîq","ami"],["مَدِينَةٌ","madîna","ville"],["وَقْتٌ","waqt","temps"],["مَاذَا","mâdhâ","quoi"],["مَتَى","matâ","quand"],["لِمَاذَا","limâdhâ","pourquoi"],["كَيْفَ","kayfa","comment"],["مَنْ","man","qui"],["هَلْ","hal","est-ce que (question oui/non)"]];
+const VERBES={"كَتَبَ":{fr:"écrire",pa:["كَتَبْتُ","كَتَبْتَ","كَتَبْتِ","كَتَبَ","كَتَبَتْ","كَتَبْنَا","كَتَبْتُمْ","كَتَبُوا"],pr:["أَكْتُبُ","تَكْتُبُ","تَكْتُبِينَ","يَكْتُبُ","تَكْتُبُ","نَكْتُبُ","تَكْتُبُونَ","يَكْتُبُونَ"]},
+"ذَهَبَ":{fr:"aller",pa:["ذَهَبْتُ","ذَهَبْتَ","ذَهَبْتِ","ذَهَبَ","ذَهَبَتْ","ذَهَبْنَا","ذَهَبْتُمْ","ذَهَبُوا"],pr:["أَذْهَبُ","تَذْهَبُ","تَذْهَبِينَ","يَذْهَبُ","تَذْهَبُ","نَذْهَبُ","تَذْهَبُونَ","يَذْهَبُونَ"]},
+"تَكَلَّمَ":{fr:"parler",pa:["تَكَلَّمْتُ","تَكَلَّمْتَ","تَكَلَّمْتِ","تَكَلَّمَ","تَكَلَّمَتْ","تَكَلَّمْنَا","تَكَلَّمْتُمْ","تَكَلَّمُوا"],pr:["أَتَكَلَّمُ","تَتَكَلَّمُ","تَتَكَلَّمِينَ","يَتَكَلَّمُ","تَتَكَلَّمُ","نَتَكَلَّمُ","تَتَكَلَّمُونَ","يَتَكَلَّمُونَ"]},
+"فَهِمَ":{fr:"comprendre",pa:["فَهِمْتُ","فَهِمْتَ","فَهِمْتِ","فَهِمَ","فَهِمَتْ","فَهِمْنَا","فَهِمْتُمْ","فَهِمُوا"],pr:["أَفْهَمُ","تَفْهَمُ","تَفْهَمِينَ","يَفْهَمُ","تَفْهَمُ","نَفْهَمُ","تَفْهَمُونَ","يَفْهَمُونَ"]},
+"عَمِلَ":{fr:"travailler / faire",pa:["عَمِلْتُ","عَمِلْتَ","عَمِلْتِ","عَمِلَ","عَمِلَتْ","عَمِلْنَا","عَمِلْتُمْ","عَمِلُوا"],pr:["أَعْمَلُ","تَعْمَلُ","تَعْمَلِينَ","يَعْمَلُ","تَعْمَلُ","نَعْمَلُ","تَعْمَلُونَ","يَعْمَلُونَ"]},
+"شَرِبَ":{fr:"boire",pa:["شَرِبْتُ","شَرِبْتَ","شَرِبْتِ","شَرِبَ","شَرِبَتْ","شَرِبْنَا","شَرِبْتُمْ","شَرِبُوا"],pr:["أَشْرَبُ","تَشْرَبُ","تَشْرَبِينَ","يَشْرَبُ","تَشْرَبُ","نَشْرَبُ","تَشْرَبُونَ","يَشْرَبُونَ"]},
+"كَانَ":{fr:"être (passé / futur)",pa:["كُنْتُ","كُنْتَ","كُنْتِ","كَانَ","كَانَتْ","كُنَّا","كُنْتُمْ","كَانُوا"],pr:["أَكُونُ","تَكُونُ","تَكُونِينَ","يَكُونُ","تَكُونُ","نَكُونُ","تَكُونُونَ","يَكُونُونَ"]},
+"أَرَادَ":{fr:"vouloir",pa:["أَرَدْتُ","أَرَدْتَ","أَرَدْتِ","أَرَادَ","أَرَادَتْ","أَرَدْنَا","أَرَدْتُمْ","أَرَادُوا"],pr:["أُرِيدُ","تُرِيدُ","تُرِيدِينَ","يُرِيدُ","تُرِيدُ","نُرِيدُ","تُرِيدُونَ","يُرِيدُونَ"]},
+"قَالَ":{fr:"dire",pa:["قُلْتُ","قُلْتَ","قُلْتِ","قَالَ","قَالَتْ","قُلْنَا","قُلْتُمْ","قَالُوا"],pr:["أَقُولُ","تَقُولُ","تَقُولِينَ","يَقُولُ","تَقُولُ","نَقُولُ","تَقُولُونَ","يَقُولُونَ"]},
+"أَكَلَ":{fr:"manger",pa:["أَكَلْتُ","أَكَلْتَ","أَكَلْتِ","أَكَلَ","أَكَلَتْ","أَكَلْنَا","أَكَلْتُمْ","أَكَلُوا"],pr:["آكُلُ","تَأْكُلُ","تَأْكُلِينَ","يَأْكُلُ","تَأْكُلُ","نَأْكُلُ","تَأْكُلُونَ","يَأْكُلُونَ"]}};
+const POSS=[["كِتَابِي","mon livre"],["كِتَابُكَ","ton livre (m)"],["كِتَابُكِ","ton livre (f)"],["كِتَابُهُ","son livre (à lui)"],["كِتَابُهَا","son livre (à elle)"],["كِتَابُنَا","notre livre"],["كِتَابُكُمْ","votre livre"],["كِتَابُهُمْ","leur livre"]];
+const EXTRA={"Nombres":[["صِفْرٌ","ṣifr","0"],["وَاحِدٌ","wâḥid","1"],["اِثْنَانِ","ithnân","2"],["ثَلَاثَةٌ","thalâtha","3"],["أَرْبَعَةٌ","arbaʿa","4"],["خَمْسَةٌ","khamsa","5"],["سِتَّةٌ","sitta","6"],["سَبْعَةٌ","sabʿa","7"],["ثَمَانِيَةٌ","thamâniya","8"],["تِسْعَةٌ","tisʿa","9"],["عَشَرَةٌ","ʿashara","10"],["عِشْرُونَ","ʿishrûn","20"],["مِائَةٌ","mi’a","100"],["أَلْفٌ","alf","1000"]],
+"Jours":[["الْأَحَدُ","al-aḥad","dimanche"],["الْاِثْنَيْنِ","al-ithnayn","lundi"],["الثُّلَاثَاءُ","ath-thulâthâ’","mardi"],["الْأَرْبِعَاءُ","al-arbiʿâ’","mercredi"],["الْخَمِيسُ","al-khamîs","jeudi"],["الْجُمُعَةُ","al-jumuʿa","vendredi"],["السَّبْتُ","as-sabt","samedi"],["الْيَوْمَ","al-yawm","aujourd’hui"],["غَدًا","ghadan","demain"],["أَمْسِ","amsi","hier"]],
+"Famille":[["أَبٌ","ab","père"],["أُمٌّ","umm","mère"],["أَخٌ","akh","frère"],["أُخْتٌ","ukht","sœur"],["اِبْنٌ","ibn","fils"],["بِنْتٌ","bint","fille"],["زَوْجٌ","zawj","mari"],["زَوْجَةٌ","zawja","épouse"],["جَدٌّ","jadd","grand-père"],["جَدَّةٌ","jadda","grand-mère"]],
+"Couleurs":[["أَبْيَضُ","abyaḍ","blanc"],["أَسْوَدُ","aswad","noir"],["أَحْمَرُ","aḥmar","rouge"],["أَزْرَقُ","azraq","bleu"],["أَخْضَرُ","akhḍar","vert"],["أَصْفَرُ","aṣfar","jaune"]],
+"Chantier":[["عَامِلٌ","ʿâmil","ouvrier"],["شَرِكَةٌ","sharika","entreprise"],["أَمَانٌ","amân","sécurité"],["خَطَرٌ","khaṭar","danger"],["خُوذَةٌ","khûdha","casque"],["سُلَّمٌ","sullam","échelle"],["أَدَوَاتٌ","adawât","outils"],["اِنْتَبِهْ","intabih","attention !"]],
+"Verbes (il a ...)":[["أَكَلَ","akala","il a mangé"],["نَامَ","nâma","il a dormi"],["جَاءَ","jâ’a","il est venu"],["رَأَى","ra’â","il a vu"],["سَمِعَ","samiʿa","il a entendu"],["أَعْطَى","aʿṭâ","il a donné"],["أَخَذَ","akhadha","il a pris"],["قَالَ","qâla","il a dit"],["دَخَلَ","dakhala","il est entré"],["خَرَجَ","kharaja","il est sorti"]]};
+let sub="Nombres";
+EXTRA["Survie"]=[["أَيْنَ الْحَمَّامُ؟","ayna l-ḥammâm ?","Où sont les toilettes ?"],["أَنَا جَائِعٌ","ana jâ’iʿ","J’ai faim"],["أَنَا عَطْشَانُ","ana ʿaṭshân","J’ai soif"],["أَنَا مُتْعَبٌ","ana mutʿab","Je suis fatigué"],["سَاعِدْنِي","sâʿidnî","Aide-moi"],["تَكَلَّمْ بِبُطْءٍ","takallam bi-buṭ’","Parle lentement"],["أَعِدْ مِنْ فَضْلِكَ","aʿid min faḍlika","Répète, s’il te plaît"],["مَا مَعْنَى هَذَا؟","mâ maʿnâ hâdhâ ?","Que veut dire ceci ?"],["أَتَكَلَّمُ قَلِيلًا","atakallamu qalîlan","Je parle un peu"],["إِنْ شَاءَ اللَّهُ","in shâ’ Allâh","Si Dieu le veut"]];
+EXTRA["Adjectifs"]=[["جَيِّدٌ","jayyid","bon"],["سَيِّئٌ","sayyi’","mauvais"],["جَدِيدٌ","jadîd","nouveau"],["قَدِيمٌ","qadîm","vieux"],["كَبِيرٌ","kabîr","grand"],["صَغِيرٌ","ṣaghîr","petit"],["قَرِيبٌ","qarîb","proche"],["بَعِيدٌ","baʿîd","loin"],["سَرِيعٌ","sarîʿ","rapide"],["سَهْلٌ","sahl","facile"],["صَعْبٌ","ṣaʿb","difficile"],["غَالٍ","ghâlin","cher"],["رَخِيصٌ","rakhîṣ","bon marché"]];
+EXTRA["Lieux"]=[["سُوقٌ","sûq","marché"],["مُسْتَشْفًى","mustashfan","hôpital"],["شَارِعٌ","shâriʿ","rue"],["مَطْعَمٌ","maṭʿam","restaurant"],["فُنْدُقٌ","funduq","hôtel"],["مَطَارٌ","maṭâr","aéroport"],["طَرِيقٌ","ṭarîq","route"],["يَمِينٌ","yamîn","droite"],["يَسَارٌ","yasâr","gauche"],["مُسْتَقِيمٌ","mustaqîm","tout droit"]];
+EXTRA["Nourriture"]=[["خُبْزٌ","khubz","pain"],["لَحْمٌ","laḥm","viande"],["سَمَكٌ","samak","poisson"],["أَرُزٌّ","aruzz","riz"],["فَاكِهَةٌ","fâkiha","fruit"],["شَايٌ","shây","thé"],["قَهْوَةٌ","qahwa","café"],["مِلْحٌ","milḥ","sel"]];
+EXTRA["Temps"]=[["صَبَاحٌ","ṣabâḥ","matin"],["مَسَاءٌ","masâ’","soir"],["لَيْلٌ","layl","nuit"],["سَاعَةٌ","sâʿa","heure"],["أُسْبُوعٌ","usbûʿ","semaine"],["شَهْرٌ","shahr","mois"],["سَنَةٌ","sana","année"],["الْآنَ","al-ân","maintenant"],["قَبْلَ","qabla","avant"],["بَعْدَ","baʿda","après"]];
+EXTRA["Voyage"]=[["جَوَازُ السَّفَرِ","jawâzu s-safar","passeport"],["تَأْشِيرَةٌ","ta’shîra","visa"],["تَذْكِرَةٌ","tadhkira","billet"],["حَقِيبَةٌ","ḥaqîba","valise"],["طَائِرَةٌ","ṭâ’ira","avion"],["قِطَارٌ","qiṭâr","train"],["حَافِلَةٌ","ḥâfila","bus"],["مَحَطَّةٌ","maḥaṭṭa","gare / station"],["غُرْفَةٌ","ghurfa","chambre"],["حَجْزٌ","ḥajz","réservation"],["أُرِيدُ تَذْكِرَةً إِلَى ...","urîdu tadhkiratan ilâ ...","Je veux un billet pour ..."]];
+EXTRA["Santé"]=[["رَأْسٌ","ra’s","tête"],["عَيْنٌ","ʿayn","œil"],["أُذُنٌ","udhun","oreille"],["يَدٌ","yad","main"],["رِجْلٌ","rijl","jambe / pied"],["بَطْنٌ","baṭn","ventre"],["ظَهْرٌ","ẓahr","dos"],["قَلْبٌ","qalb","cœur"],["طَبِيبٌ","ṭabîb","médecin"],["دَوَاءٌ","dawâ’","médicament"],["حُمَّى","ḥummâ","fièvre"],["أَنَا مَرِيضٌ","ana marîḍ","Je suis malade"],["عِنْدِي أَلَمٌ فِي رَأْسِي","ʿindî alam fî ra’sî","J’ai mal à la tête"],["أَحْتَاجُ إِلَى طَبِيبٍ","aḥtâju ilâ ṭabîb","J’ai besoin d’un médecin"]];
+EXTRA["Religion"]=[["اللَّهُ","Allâh","Dieu"],["قُرْآنٌ","qur’ân","Coran"],["صَلَاةٌ","ṣalâ","prière"],["وُضُوءٌ","wuḍû’","ablutions"],["صَوْمٌ","ṣawm","jeûne"],["زَكَاةٌ","zakât","aumône légale"],["حَجٌّ","ḥajj","pèlerinage"],["دُعَاءٌ","duʿâ’","invocation"],["تَوْبَةٌ","tawba","repentir"],["بِسْمِ اللَّهِ","bismi llâh","Au nom de Dieu"],["سُبْحَانَ اللَّهِ","subḥâna llâh","Gloire à Dieu"],["مَا شَاءَ اللَّهُ","mâ shâ’a llâh","Ce que Dieu a voulu"],["جَزَاكَ اللَّهُ خَيْرًا","jazâka llâhu khayran","Que Dieu te récompense"],["بَارَكَ اللَّهُ فِيكَ","bâraka llâhu fîk","Que Dieu te bénisse"]];
+const ADV=[["Annexion (idafa)",[["كِتَابُ الْمُعَلِّمِ","kitâbu l-muʿallim","le livre du professeur : 1er mot sans ال ni tanwîn"],["بَابُ الْبَيْتِ","bâbu l-bayt","la porte de la maison"]]],["Le duel (2 choses)",[["كِتَابَانِ","kitâbân","deux livres"],["مُعَلِّمَانِ","muʿallimân","deux enseignants"]]],["Comparatif et superlatif",[["أَكْبَرُ","akbar","plus grand"],["أَجْمَلُ","ajmal","plus beau"],["الْأَكْبَرُ","al-akbar","le plus grand"]]],["Relative : qui / que",[["الرَّجُلُ الَّذِي يَعْمَلُ هُنَا","ar-rajulu lladhî yaʿmalu hunâ","l’homme qui travaille ici (féminin : الَّتِي)"]]],["Le passif",[["كُتِبَ الْكِتَابُ","kutiba l-kitâb","le livre a été écrit"],["يُكْتَبُ","yuktabu","il est écrit"]]],["La racine et ses dérivés (ك ت ب)",[["كَاتِبٌ","kâtib","celui qui écrit"],["مَكْتُوبٌ","maktûb","écrit"],["مَكْتَبٌ","maktab","bureau (lieu)"],["كِتَابَةٌ","kitâba","l’écriture (nom verbal)"]]],["Les formes du verbe",[["دَرَّسَ","darrasa","Forme II : enseigner (faire étudier)"],["سَاعَدَ","sâʿada","Forme III : aider"],["أَرْسَلَ","arsala","Forme IV : envoyer"],["تَعَلَّمَ","taʿallama","Forme V : apprendre"],["اِجْتَمَعَ","ijtamaʿa","Forme VIII : se réunir"],["اِسْتَخْدَمَ","istakhdama","Forme X : utiliser"]]],["Condition, cause, liens",[["إِذَا ذَهَبْتَ سَأَذْهَبُ مَعَكَ","idhâ dhahabta sa-adhhabu maʿaka","si tu y vas, j’irai avec toi"],["إِنَّ الْعَمَلَ صَعْبٌ","inna l-ʿamala ṣaʿb","en vérité, le travail est difficile"],["لَكِنْ","lâkin","mais"],["لِأَنَّ","li’anna","parce que"],["ثُمَّ","thumma","puis"],["أَوْ","aw","ou"]]]];
+const GR_ETRE=[["أَنَا طَالِبٌ","ana ṭâlib","Je suis étudiant (pas de verbe)"],["لَسْتُ طَالِبًا","lastu ṭâliban","Je ne suis pas étudiant"],["كُنْتُ طَالِبًا","kuntu ṭâliban","J’étais étudiant"],["سَأَكُونُ هُنَا","sa-akûnu hunâ","Je serai ici"],["عِنْدِي سَيَّارَةٌ","ʿindî sayyâra","J’ai une voiture"],["عِنْدَكَ","ʿindaka","tu as (m)"],["عِنْدَكِ","ʿindaki","tu as (f)"],["عِنْدَهُ","ʿindahu","il a"],["عِنْدَهَا","ʿindahâ","elle a"],["عِنْدَنَا","ʿindanâ","nous avons"],["عِنْدَكُمْ","ʿindakum","vous avez"],["عِنْدَهُمْ","ʿindahum","ils ont"],["لَيْسَ عِنْدِي مَاءٌ","laysa ʿindî mâ’","Je n’ai pas d’eau"],["هُنَاكَ مُشْكِلَةٌ","hunâka mushkila","Il y a un problème"]];
+const GR_DEM=[["هَذَا","hâdhâ","ce / ceci (m)"],["هَذِهِ","hâdhihi","cette / ceci (f)"],["ذَلِكَ","dhâlika","cela (m)"],["تِلْكَ","tilka","cela (f)"],["هَذَا كِتَابٌ","hâdhâ kitâb","C’est un livre"],["هَذِهِ سَيَّارَةٌ","hâdhihi sayyâra","C’est une voiture"]];
+const GR_PREP=[["فِي","fî","dans / à"],["مِنْ","min","de / depuis"],["إِلَى","ilâ","vers / à"],["عَلَى","ʿalâ","sur"],["مَعَ","maʿa","avec"],["عَنْ","ʿan","à propos de"],["أَذْهَبُ إِلَى الْعَمَلِ","adhhabu ilâ l-ʿamal","Je vais au travail"],["الْكِتَابُ عَلَى الْمَكْتَبِ","al-kitâbu ʿalâ l-maktab","Le livre est sur le bureau"]];
+const GR_PLUR=[["مُعَلِّمُونَ","muʿallimûn","enseignants (masc. régulier : ـُونَ)"],["مُعَلِّمَاتٌ","muʿallimât","enseignantes (fém. régulier : ـَاتٌ)"],["كُتُبٌ","kutub","livres (pluriel irrégulier de كِتَابٌ)"],["بُيُوتٌ","buyût","maisons (de بَيْتٌ)"],["أَوْلَادٌ","awlâd","garçons / enfants (de وَلَدٌ)"]];
+const GR_ADJ=[["بَيْتٌ كَبِيرٌ","bayt kabîr","une grande maison : l’adjectif suit le nom"],["الْبَيْتُ الْكَبِيرُ","al-bayt al-kabîr","la grande maison : ال sur les deux"],["سَيَّارَةٌ جَدِيدَةٌ","sayyâra jadîda","une voiture neuve : accord au féminin"]];
+const GR_VERB=[["اُكْتُبْ","uktub","Écris ! (impératif)"],["اِذْهَبْ","idhhab","Va !"],["تَعَالَ","taʿâla","Viens !"],["اِجْلِسْ","ijlis","Assieds-toi !"],["لَا تَذْهَبْ","lâ tadhhab","Ne va pas ! (interdiction)"],["سَأَذْهَبُ غَدًا","sa-adhhabu ghadan","J’irai demain (سَ + présent = futur)"],["أُرِيدُ أَنْ أَتَكَلَّمَ","urîdu an atakallama","Je veux parler (أَنْ + verbe)"],["أَسْتَطِيعُ أَنْ أَعْمَلَ","astaṭîʿu an aʿmala","Je peux travailler"]];
+const DIAL=[["Rencontre",[["السَّلَامُ عَلَيْكُمْ","as-salâmu ʿalaykum","A : La paix sur vous"],["وَعَلَيْكُمُ السَّلَامُ، كَيْفَ حَالُكَ؟","wa ʿalaykumu s-salâm, kayfa hâluka ?","B : Et sur vous la paix, comment vas-tu ?"],["الْحَمْدُ لِلَّهِ، وَأَنْتَ؟","al-ḥamdu lillâh, wa anta ?","A : Ça va, et toi ?"],["بِخَيْرٍ، مَا اسْمُكَ؟","bi-khayr, mâ ismuka ?","B : Bien, quel est ton nom ?"],["اِسْمِي أَحْمَد","ismî Aḥmad","A : Je m’appelle Ahmad"]]],["Au marché",[["كَمِ الثَّمَنُ؟","kami th-thaman ?","A : Combien ça coûte ?"],["الثَّمَنُ عَشَرَةٌ","ath-thaman ʿashara","B : Le prix est 10"],["غَالٍ، مِنْ فَضْلِكَ أَقَلَّ","ghâlin, min faḍlika aqall","A : Cher, moins s’il te plaît"],["حَسَنًا، شُكْرًا","ḥasanan, shukran","B : D’accord, merci"]]],["Sur le chantier",[["أَيْنَ الْخُوذَةُ؟","ayna l-khûdha ?","A : Où est le casque ?"],["هِيَ هُنَا","hiya hunâ","B : Elle est ici"],["اِنْتَبِهْ، خَطَرٌ!","intabih, khaṭar !","B : Attention, danger !"],["لَا أَفْهَمُ، تَكَلَّمْ بِبُطْءٍ","lâ afham, takallam bi-buṭ’","A : Je ne comprends pas, parle lentement"]]]];
+DIAL.push(["Voyage",[["أُرِيدُ تَذْكِرَةً إِلَى هُنَاكَ","urîdu tadhkiratan ilâ hunâka","A : Je veux un billet pour là-bas"],["كَمْ سَاعَةً؟","kam sâʿatan ?","A : Combien d’heures ?"],["ثَلَاثُ سَاعَاتٍ","thalâthu sâʿât","B : Trois heures"]]],["Chez le médecin",[["أَيْنَ الْأَلَمُ؟","ayna l-alam ?","A : Où est la douleur ?"],["فِي بَطْنِي","fî baṭnî","B : Dans mon ventre"],["خُذْ هَذَا الدَّوَاءَ","khudh hâdhâ d-dawâ’","A : Prends ce médicament"]]]);
+const $=s=>document.querySelector(s);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function rows(list){return list.map((x,i)=>`<div class="row"><button class="spk" aria-label="Écouter" data-s="${x[0]}">🔊</button><div class="fr"><b>${x[1]}</b><small>${x[2]}</small></div><span class="ar">${x[0]}</span></div>`).join("")}
+let verbe="كَتَبَ",tense="pa";
+const VIEWS={
+start(){return `<h1>Parler arabe vite</h1><p class="sub">Tu sais déjà lire avec les voyelles : ici, on passe à la compréhension et à la parole.</p>
+<div class="note"><b>Ton plan en 6 étapes</b> · débutant : 1 à 3 · intermédiaire : 4 à 6 · avancé : onglet Avancé<br>1. Pronoms et phrases utiles<br>2. Verbes : passé et présent (6 verbes)<br>3. Grammaire de base<br>4. Mots : nombres, jours, famille, couleurs, chantier<br>5. Dialogues à répéter à voix haute<br>6. Cartes de révision chaque jour<br><b>Conseil :</b> 15 minutes par jour, à voix haute, valent mieux que 2 heures une fois par semaine.</div>
+<h2>Les 8 pronoms</h2>${rows(MOTS_PRON)}<div class="note">Les mots se lisent comme dans le Coran : tu peux déjà prononcer chaque ligne en arabe. Le bouton 🔊 utilise la voix de ton téléphone, si elle est installée.</div>`},
+phrases(){return `<h1>Phrases utiles</h1><p class="sub">À dire tout de suite.</p>${rows(PHRASES)}<h2>Mots à connaître</h2>${rows(MOTS)}`},
+verbes(){const v=VERBES[verbe];return `<h1>Conjugaison</h1><p class="sub">Un verbe arabe change au début ou à la fin selon la personne.</p>
+<div class="tabs">${Object.keys(VERBES).map(k=>`<button class="chip" aria-pressed="${k==verbe}" data-v="${k}">${k} · ${VERBES[k].fr}</button>`).join("")}</div>
+<div class="tabs"><button class="chip" aria-pressed="${tense=="pa"}" data-t="pa">Passé</button><button class="chip" aria-pressed="${tense=="pr"}" data-t="pr">Présent</button></div>
+<table><tr><th>Personne</th><th></th><th class="ar" style="text-align:right">الفعل</th></tr>${MOTS_PRON.map((p,i)=>`<tr><td>${p[1]}<br><small style="color:var(--mut)">${p[2]}</small></td><td><button class="spk" aria-label="Écouter" data-s="${v[tense][i]}">🔊</button></td><td class="ar">${p[0]} ${v[tense][i]}</td></tr>`).join("")}</table>
+<div class="note">Le passé se forme avec une terminaison (ـتُ = je, ـتَ = tu). Le présent se forme avec un préfixe (أَ = je, نَ = nous, يَ = il).</div>`},
+grammaire(){return `<h1>Grammaire de base</h1>
+<h2>1. Pas de verbe « être »</h2><div class="row"><div class="fr"><b>Le garçon est grand</b></div><span class="ar">الْوَلَدُ كَبِيرٌ</span></div><div class="row"><div class="fr"><b>Je suis étudiant</b></div><span class="ar">أَنَا طَالِبٌ</span></div>
+<h2>2. Le mot « le / la » : ال</h2><p>On ajoute ال devant le nom : كِتَابٌ (un livre) devient الْكِتَابُ (le livre). Devant certaines lettres (ت ث د ذ ر ز س ش ص ض ط ظ ل ن), le ل ne se prononce pas : الشَّمْسُ se dit ash-shams.</p>
+<h2>3. Le féminin</h2><div class="row"><div class="fr"><b>طَالِبٌ → طَالِبَةٌ</b><small>étudiant → étudiante : on ajoute ة</small></div><span class="ar">طَالِبَةٌ</span></div>
+<h2>4. Le possessif : une terminaison collée au nom</h2>${rows(POSS.map(p=>[p[0],p[0],p[1]]))}
+<h2>5. La négation</h2><div class="row"><div class="fr"><b>Je ne comprends pas</b><small>لَا + présent</small></div><span class="ar">لَا أَفْهَمُ</span></div><div class="row"><div class="fr"><b>Il n’est pas venu</b><small>لَمْ + présent (sens passé)</small></div><span class="ar">لَمْ يَأْتِ</span></div>
+<h2>6. Poser une question</h2><p>Mets هَلْ au début d’une phrase pour une question oui/non : هَلْ أَنْتَ طَالِبٌ؟ (Es-tu étudiant ?)</p>
+<h2>7. « Être » et « avoir »</h2><div class="note">Au présent, pas de verbe « être » : on met les deux mots côte à côte. Pour « avoir », on dit « chez moi » : عِنْدَ + pronom. Pour le passé et le futur, on utilise كَانَ (onglet Verbes).</div>${rows(GR_ETRE)}
+<h2>8. Ceci / cela</h2>${rows(GR_DEM)}
+<h2>9. Petits mots de lieu</h2>${rows(GR_PREP)}
+<h2>10. Pluriel</h2>${rows(GR_PLUR)}<div class="note">Les pluriels irréguliers s’apprennent avec le mot : retiens toujours singulier + pluriel.</div>
+<h2>11. L’adjectif</h2>${rows(GR_ADJ)}
+<h2>12. Ordre, futur, vouloir, pouvoir</h2>${rows(GR_VERB)}`},
+avance(){return `<h1>Niveau avancé</h1><p class="sub">Quand les bases sont solides : construire des phrases plus riches.</p>${ADV.map(d=>`<h2>${d[0]}</h2>${rows(d[1])}`).join("")}`},
+plus(){return `<h1>Vocabulaire</h1><p class="sub">Choisis un thème.</p><div class="tabs">${Object.keys(EXTRA).map(k=>`<button class="chip" aria-pressed="${k==sub}" data-x="${k}">${k}</button>`).join("")}</div>${rows(EXTRA[sub])}`},
+dialogues(){return `<h1>Dialogues</h1><p class="sub">Écoute, répète, puis cache la traduction et redis la phrase.</p>${DIAL.map(d=>`<h2>${d[0]}</h2>${rows(d[1])}`).join("")}`},
+cartes(){return `<div id="fc"></div>`}};
+let deck=[...MOTS_PRON,...PHRASES,...MOTS,...Object.values(EXTRA).flat()],score={ok:0,no:0},cur=null,shown=false;
+function card(){const f=$("#fc");if(!f)return;if(!cur)cur=deck[Math.floor(Math.random()*deck.length)];
+f.innerHTML=`<h1>Cartes de révision</h1><p class="sub">Bien : ${score.ok} · À revoir : ${score.no}</p><div class="fc"><div class="big">${cur[2]}</div>${shown?`<div class="ar">${cur[0]}</div><div>${cur[1]}</div><div><button class="spk" data-s="${cur[0]}" aria-label="Écouter">🔊</button></div>`:""}</div>
+<div class="c">${shown?`<button class="btn" data-r="1">Je savais</button><button class="btn alt" data-r="0">À revoir</button>`:`<button class="btn" data-show>Voir la réponse</button>`}</div>`}
+const TABS=[["start","Départ"],["phrases","Phrases"],["verbes","Verbes"],["grammaire","Grammaire"],["avance","Avancé"],["plus","Mots"],["dialogues","Dialogues"],["cartes","Cartes"]];
+let tab="start";
+function render(){$("#nav").innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t[0]==tab}" data-tab="${t[0]}">${t[1]}</button>`).join("");$("#app").innerHTML=VIEWS[tab]();if(tab=="cartes")card()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+if(t.dataset.tab){tab=t.dataset.tab;render();scrollTo(0,0)}
+else if(t.dataset.s)say(t.dataset.s);
+else if(t.dataset.x){sub=t.dataset.x;render()}
+else if(t.dataset.v){verbe=t.dataset.v;render()}
+else if(t.dataset.t){tense=t.dataset.t;render()}
+else if("show" in t.dataset){shown=true;card()}
+else if(t.dataset.r!==undefined){score[t.dataset.r=="1"?"ok":"no"]++;cur=null;shown=false;card()}});
+render();
+</script>
+<script>
+const TRIAL_DAYS=30,PRIX='3 000 FCFA',WA='242065044732',NUM='06 504 47 32';
+const mem={};
+const ST={get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return mem[k]??null},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
+if(!ST.get('ar_t0'))ST.set('ar_t0',String(Date.now()));
+let uid=ST.get('ar_uid');
+if(!uid){uid=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');ST.set('ar_uid',uid)}
+const PUB={"key_ops": ["verify"], "ext": true, "kty": "EC", "x": "fz1hya8Y2gr0k2DI9_tcxUTwXcc3C0C9CJ6htMjRkN4", "y": "k1pFJ74wCqHSzHFIJ2d5SaKIIkY0BlEpOuyBCNj6XBw", "crv": "P-256"};
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function verifySig(u,sig){try{if(!sig||!(window.crypto&&crypto.subtle))return false;const k=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(sig),new TextEncoder().encode('SAV1|'+u))}catch(e){return false}}
+let PREM=false,TAMPER=false;
+const prem=()=>PREM;
+{const ls=Number(ST.get('ar_ls'))||0;if(Date.now()<ls-36e5)TAMPER=true}
+const left=()=>TRIAL_DAYS*864e5-(Date.now()-Number(ST.get('ar_t0')));
+const locked=()=>!prem()&&(left()<=0||TAMPER);
+let prog={};try{prog=JSON.parse(ST.get('ar_prog')||'{}')}catch(e){}
+let xp=Number(ST.get('ar_xp'))||0,LS=null,streak=Number(ST.get('ar_st'))||0;
+function streakTick(){const d=new Date().toDateString();if(ST.get('ar_day')===d)return;const y=new Date(Date.now()-864e5).toDateString();streak=(ST.get('ar_day')===y?streak:0)+1;ST.set('ar_day',d);ST.set('ar_st',String(streak))}
+const curStreak=()=>{const d=ST.get('ar_day');return d===new Date().toDateString()||d===new Date(Date.now()-864e5).toDateString()?streak:0};
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const P={pron:MOTS_PRON,phr1:PHRASES.slice(0,8),phr2:PHRASES.slice(8),mots:MOTS,nb:EXTRA.Nombres,fam:EXTRA.Famille,col:EXTRA.Couleurs,jr:EXTRA.Jours,sv:EXTRA.Survie,etre:GR_ETRE,dem:[...GR_DEM,...GR_PREP],adj:[...EXTRA.Adjectifs,...GR_ADJ],lieu:EXTRA.Lieux,nour:EXTRA.Nourriture,tps:EXTRA.Temps,plur:GR_PLUR,ord:GR_VERB,voy:EXTRA.Voyage,san:EXTRA['Santé'],rel:EXTRA.Religion,ch:EXTRA.Chantier,poss:POSS.map(p=>[p[0],p[0],p[1]])};
+const ALL=Object.values(P).flat();
+const mkL=(t,i,s)=>s.startsWith('c:')?{t,i,k:'c',v:s.split(':')[1],tn:s.split(':')[2]}:{t,i,pool:P[s]};
+const LV=[['Niveau 1 · Débutant',[
+['Les pronoms','8 petits mots pour dire qui parle : moi, toi, lui, elle… Ils servent dans toutes les phrases.','pron'],
+['Saluer','Une salutation a une réponse fixe : à السَّلَامُ عَلَيْكُمْ on répond وَعَلَيْكُمُ السَّلَامُ.','phr1'],
+['Phrases utiles','Des phrases pour chaque jour : demander, remercier, dire oui ou non.','phr2'],
+['Les nombres','Apprends de 0 à 10, puis 20, 100 et 1000. Dis-les à voix haute.','nb'],
+['La famille','Père, mère, frère, sœur… des mots très fréquents.','fam'],
+['Les couleurs','Ces mots sont des adjectifs : ils se placent après le nom.','col'],
+['Les jours','En arabe, la semaine commence le dimanche.','jr'],
+['Mots du quotidien','Des noms simples. La terminaison ـٌ veut dire « un / une ».','mots'],
+['Se faire aider','Les phrases qui sauvent : j’ai faim, répète, aide-moi.','sv']]],
+['Niveau 2 · Élémentaire',[
+['Être et avoir','Pas de verbe « être » au présent : أَنَا طَالِبٌ = « moi étudiant ». Pour « avoir » : عِنْدِي = « chez moi ».','etre'],
+['Ceci, cela, où ?','هَذَا veut dire « ceci ». Les petits mots فِي، مِنْ، إِلَى، عَلَى situent les choses.','dem'],
+['Les adjectifs','L’adjectif se place après le nom et s’accorde : سَيَّارَةٌ جَدِيدَةٌ.','adj'],
+['Les lieux','Pour demander ton chemin : marché, hôpital, rue, droite, gauche.','lieu'],
+['Manger et boire','Du vocabulaire pour le restaurant et le marché.','nour'],
+['Le temps','Matin, soir, semaine, mois, avant, après.','tps'],
+['Écrire au passé','Au passé, la fin du verbe change selon la personne : كَتَبْتُ = j’ai écrit.','c:كَتَبَ:pa'],
+['Aller au présent','Au présent, le début du verbe change : أَذْهَبُ = je vais.','c:ذَهَبَ:pr']]],
+['Niveau 3 · Intermédiaire',[
+['Tous les verbes au passé','Même règle pour tous : on garde la racine et on change la fin.','c:*:pa'],
+['Tous les verbes au présent','Même règle : on change le début (أَ، تَ، يَ، نَ).','c:*:pr'],
+['« Être » au passé','كَانَ sert à dire « j’étais » : كُنْتُ طَالِبًا = j’étais étudiant.','c:كَانَ:pa'],
+['Ordre, futur, vouloir','سَ + présent = futur. أُرِيدُ أَنْ + verbe = je veux…','ord'],
+['Le pluriel','Pluriels réguliers (ـُونَ، ـَاتٌ) et pluriels irréguliers à apprendre par cœur.','plur'],
+['Mon, ton, son','Une terminaison collée au nom : ـِي = mon, ـكَ = ton, ـهُ = son.','poss'],
+['Voyage','Billet, valise, gare, chambre : tout pour voyager.','voy'],
+['Santé','Dire où tu as mal et demander un médecin.','san'],
+['Expressions religieuses','Des expressions que l’on entend tous les jours.','rel'],
+['Au travail','Les mots de la sécurité et du travail.','ch']]]];
+const LEVELS=LV.map(([n,a])=>({n,ls:a.map(x=>mkL(...x))}));
+DIAL.push(['Au restaurant',[['أُرِيدُ مَاءً وَخُبْزًا، مِنْ فَضْلِكَ','urîdu mâ’an wa khubzan, min faḍlika','A : Je veux de l’eau et du pain, s’il te plaît'],['حَاضِرٌ. هَلْ تُرِيدُ شَايًا؟','ḥâḍir. hal turîdu shâyan ?','B : Tout de suite. Veux-tu du thé ?'],['نَعَمْ، شُكْرًا. كَمِ الْحِسَابُ؟','naʿam, shukran. kami l-ḥisâb ?','A : Oui, merci. C’est combien ?'],['الْحِسَابُ خَمْسَةُ آلَافٍ','al-ḥisâbu khamsatu âlâf','B : L’addition fait cinq mille']]],
+['Demander son chemin',[['عَفْوًا، أَيْنَ السُّوقُ؟','ʿafwan, ayna s-sûq ?','A : Excusez-moi, où est le marché ?'],['اِذْهَبْ مُسْتَقِيمًا ثُمَّ يَمِينًا','idhhab mustaqîman thumma yamînan','B : Va tout droit puis à droite'],['هَلْ هُوَ بَعِيدٌ؟','hal huwa baʿîd ?','A : Est-ce loin ?'],['لَا، هُوَ قَرِيبٌ','lâ, huwa qarîb','B : Non, c’est proche']]],
+['Faire connaissance',[['مَا اسْمُكَ وَمِنْ أَيْنَ أَنْتَ؟','mâ ismuka wa min ayna anta ?','A : Comment t’appelles-tu et d’où viens-tu ?'],['اِسْمِي كَرِيمٌ، أَنَا مِنْ إِفْرِيقِيَا','ismî karîm, ana min ifrîqiyâ','B : Je m’appelle Karim, je viens d’Afrique'],['مَاذَا تَعْمَلُ؟','mâdhâ taʿmalu ?','A : Que fais-tu comme travail ?'],['أَعْمَلُ فِي شَرِكَةٍ','aʿmalu fî sharika','B : Je travaille dans une entreprise']]],
+['Au téléphone',[['أَلُو، مَنْ يَتَكَلَّمُ؟','alô, man yatakallamu ?','A : Allô, qui parle ?'],['أَنَا صَدِيقُكَ، هَلْ أَنْتَ فِي الْبَيْتِ؟','ana ṣadîquka, hal anta fi l-bayt ?','B : C’est ton ami, es-tu à la maison ?'],['لَا، أَنَا فِي الْعَمَلِ الْآنَ','lâ, ana fi l-ʿamal al-ân','A : Non, je suis au travail maintenant'],['حَسَنًا، سَأَتَّصِلُ بَعْدَ سَاعَةٍ','ḥasanan, sa-attaṣilu baʿda sâʿa','B : D’accord, j’appellerai dans une heure']]],
+['À l’hôtel',[['عِنْدِي حَجْزٌ بِاسْمِ أَحْمَدَ','ʿindî ḥajz bismi Aḥmad','A : J’ai une réservation au nom d’Ahmad'],['أَهْلًا وَسَهْلًا، هَذِهِ غُرْفَتُكَ','ahlan wa sahlan, hâdhihi ghurfatuka','B : Bienvenue, voici ta chambre'],['هَلْ يُوجَدُ إِنْتَرْنِتٌ؟','hal yûjadu intirnit ?','A : Y a-t-il internet ?'],['نَعَمْ، مَجَّانًا','naʿam, majjânan','B : Oui, gratuit']]]);
+const allD=DIAL.flatMap(d=>d[1]);
+DIAL.forEach(d=>LEVELS[2].ls.push({t:'Dialogue : '+d[0],i:'Lis le dialogue à voix haute avec le bouton 🔊, puis réponds aux questions.',pool:d[1],all:allD}));
+const allA=ADV.flatMap(g=>g[1]);
+LEVELS.push({n:'Niveau 4 · Avancé',ls:ADV.map(g=>({t:g[0],i:'Lis les exemples lentement, puis teste-toi.',pool:g[1],all:allA}))});
+const flat=LEVELS.flatMap(l=>l.ls);flat.forEach((l,k)=>l.id='L'+k);
+function qsFor(l){
+ if(l.k==='c'){const ks=l.v==='*'?Object.keys(VERBES):[l.v],qs=[];
+  for(let n=0;n<8;n++){const vk=ks[Math.floor(Math.random()*ks.length)],V=VERBES[vk],i=Math.floor(Math.random()*8),f=V[l.tn],d=shuf([...new Set(f.filter(x=>x!==f[i]))]).slice(0,3);
+   qs.push({p:`<div class='small'>${V.fr} · ${l.tn==='pa'?'passé':'présent'}</div><div class='ar big2'>${vk}</div><div class='c'>Pour : <span class='ar' style='font-size:26px'>${MOTS_PRON[i][0]}</span> (${MOTS_PRON[i][2]})</div>`,ar:1,o:shuf([f[i],...d]),a:f[i]})}
+  return qs}
+ const pool=l.pool,all=l.all||ALL,items=shuf(pool),len=items.length,n=Math.min(8,len*2),qs=[];
+ for(let k=0;k<n;k++){const it=items[k%len],fwd=len>=8?k%2===0:k<len;
+  const o=shuf([it,...shuf(all.filter(x=>x[2]!==it[2]&&x[0]!==it[0])).slice(0,3)]);
+  qs.push(fwd?{p:`<div class='ar big2'>${it[0]}</div>`,s:it[0],o:o.map(x=>x[2]),a:it[2]}:{p:`<div class='big c'>${it[2]}</div>`,ar:1,o:o.map(x=>x[0]),a:it[0]})}
+ return shuf(qs)}
+function fin(){const L=LS,p=L.ok/L.qs.length;L.stars=p>=.9?3:p>=.7?2:p>=.5?1:0;L.st='end';xp+=L.ok*10;streakTick();ST.set('ar_xp',String(xp));if(L.stars>(prog[L.l.id]||0)){prog[L.l.id]=L.stars;ST.set('ar_prog_'+CUR,JSON.stringify(prog))}}
+function convRows(l){return l.v==='*'?`<div class='note'>Les tableaux complets sont dans l’onglet Verbes.</div>`:rows(MOTS_PRON.map((p,i)=>[VERBES[l.v][l.tn][i],p[0]+' · '+p[1],p[2]]))}
+function lessonView(){const l=LS.l;
+ if(LS.st==='intro')return `<button class='chip' data-st='back'>← Parcours</button><h1>${l.t}</h1><div class='note'>${l.i}</div>${l.k==='c'?convRows(l):rows(l.pool)}<div class='c'><button class='btn' data-st='go'>Commencer l’exercice</button></div>`;
+ if(LS.st==='end'){const s=LS.stars,nx=flat[flat.indexOf(l)+1];return `<h1>${s?'Bravo !':'Presque !'}</h1><p class='sub'>${LS.ok} / ${LS.qs.length} bonnes réponses · +${LS.ok*10} XP</p><div class='big2'>${'⭐'.repeat(s)||'—'}</div><p class='c'>${s?'Leçon validée.':'Il faut au moins 50 % pour valider. Relis la leçon et réessaie.'}</p><div class='c'>${s&&nx?`<button class='btn' data-st='nl'>Leçon suivante</button>`:''}<button class='btn alt' data-st='go'>Recommencer</button><button class='btn alt' data-st='back'>Parcours</button></div>`}
+ const q=LS.qs[LS.i],a=LS.sel!==null;
+ return `<div class='bar'><i style='width:${LS.i/LS.qs.length*100}%'></i></div>${q.p}${q.s?`<div class='c'><button class='spk' data-s='${q.s}' aria-label='Écouter'>🔊</button></div>`:''}<div style='margin-top:14px'>${q.o.map((o,k)=>`<button class='opt ${q.ar?'ar':''} ${a&&o===q.a?'good':a&&k===LS.sel?'bad':''}' data-opt='${k}' ${a?'disabled':''}>${o}</button>`).join('')}</div>${a?`<p class='c'><b>${q.o[LS.sel]===q.a?'Correct !':'Réponse : '}</b> ${q.o[LS.sel]===q.a?'':q.a}</p><div class='c'><button class='btn' data-st='next'>Continuer</button></div>`:''}`}
+VIEWS.parcours=()=>{if(LS)return lessonView();const nx=flat.find(l=>!prog[l.id]);return `<h1>Ton parcours</h1><p class='sub'>🔥 ${curStreak()} jour(s) · ${xp} XP · ${Object.keys(prog).length} leçons validées sur ${flat.length}. Commence où tu veux : 👉 = prochaine leçon conseillée.</p>`+LEVELS.map(lv=>`<h2>${lv.n} <small style='color:var(--mut)'>${lv.ls.filter(l=>prog[l.id]).length}/${lv.ls.length}</small></h2>`+lv.ls.map(l=>{const s=prog[l.id]||0;return `<button class='les' data-les='${l.id}'><span>${s?'⭐'.repeat(s):l===nx?'👉':'▶'}</span><b>${l.t}</b></button>`}).join('')).join('')};
+VIEWS.premium=()=>{if(prem())return `<h1>Premium actif ⭐</h1><p class='sub'>Merci ! Tout le contenu est débloqué.</p>`;const d=Math.max(0,Math.ceil(left()/864e5));
+ return `<h1>Version Premium</h1><p class='sub'>${d>0?'Il te reste '+d+' jour(s) d’essai gratuit.':'Ton essai gratuit est terminé.'}</p><div class='note'><b>1. Paie ${PRIX}</b> par MTN Mobile Money (MTN Monnaie) au numéro :<div class='big2'>${NUM}</div>République du Congo</div><div class='note'><b>2. Envoie ta preuve de paiement</b><input id='pn' placeholder='Ton nom'><input id='pt' placeholder='Numéro qui a payé' inputmode='tel'><input id='px' placeholder='ID de la transaction (dans le SMS)'><button class='btn' data-pf='1'>Envoyer sur WhatsApp</button></div><div class='note'><b>3. Colle ton code d’activation</b><br><small>Ton identifiant : <b>${uid}</b></small> <button class='chip' data-cp='1'>Copier</button><input id='cd' placeholder='Code reçu' autocapitalize='characters'><button class='btn' data-act='1'>Activer Premium</button><p id='msg'></p></div><p class='c'><small>Besoin d’aide ? <a href='https://wa.me/${WA}' style='color:var(--acc)'>Contacte-nous sur WhatsApp</a></small></p>`};
+function adminView(){return `<h1>Espace propriétaire</h1><p class='sub'>Génère le code d’activation d’un client.</p><input id='ap' type='password' placeholder='Code PIN'><input id='au' placeholder='Identifiant du client'><button class='btn' data-gen='1'>Générer le code</button><h2 id='ao'></h2>`}
+function banner(){if(prem())return `<div class='bn ok'>⭐ Premium actif</div>`;const d=Math.max(0,Math.ceil(left()/864e5));return d>0?`<div class='bn'>Essai gratuit : ${d} jour(s) restant(s) · <button class='chip' data-tab='premium'>Passer Premium</button></div>`:''}
+TABS.unshift(['parcours','Parcours']);TABS.push(['premium','Premium']);tab='parcours';
+function render(){
+ if(location.hash==='#expire'){ST.set('ar_t0',String(Date.now()-8*864e5));history.replaceState(null,'',location.pathname)}
+ $('#nav').innerHTML=TABS.map(t=>`<button role='tab' aria-selected='${t[0]===tab}' data-tab='${t[0]}'>${t[1]}</button>`).join('');
+ let h;const free=['start','premium','reglages','assistante','parcours'].includes(tab);
+ if(location.hash==='#audio')h=audioView();
+ else if(location.hash==='#admin')h=adminView();
+ else if(locked()&&!free)h=`<div class='note'><b>Ton essai gratuit est terminé.</b> Passe en Premium pour continuer.</div>`+VIEWS.premium();
+ else h=VIEWS[tab]();
+ $('#app').innerHTML=banner()+h;
+ if($('#fc'))card()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,g=s=>(($(s)||{}).value||'').trim();
+ if(d.tab&&(location.hash==='#admin'||location.hash==='#audio'))history.replaceState(null,'',location.pathname);
+ if(d.les){LS={l:flat.find(x=>x.id===d.les),st:'intro'};render();scrollTo(0,0)}
+ else if(d.st){if(d.st==='go'){LS.st='q';LS.qs=qsFor(LS.l);LS.i=0;LS.ok=0;LS.sel=null}else if(d.st==='back')LS=null;else if(d.st==='next'){LS.i++;LS.sel=null;if(LS.i>=LS.qs.length)fin()}else if(d.st==='nl'){const nx=flat[flat.indexOf(LS.l)+1];LS=nx?{l:nx,st:'intro'}:null}render();scrollTo(0,0)}
+ else if(d.opt!==undefined&&LS&&LS.st==='q'&&LS.sel===null){const q=LS.qs[LS.i];LS.sel=Number(d.opt);if(q.o[LS.sel]===q.a)LS.ok++;render();const sp=q.ar?q.a:q.s;if(sp)say(sp)}
+ else if(d.pf){const lines=['Bonjour, j’ai payé '+PRIX+' pour Parler arabe vite Premium.','Nom : '+g('#pn'),'Numéro : '+g('#pt'),'ID transaction : '+g('#px'),'Mon identifiant : '+uid];window.open('https://wa.me/'+WA+'?text='+lines.map(encodeURIComponent).join('%0A'),'_blank')}
+ else if(d.act){const c=g('#cd').replace(/\s+/g,'');verifySig(uid,c).then(ok=>{if(ok){ST.set('ar_sig',c);PREM=true;render()}else $('#msg').textContent='Code incorrect. Vérifie et réessaie.'})}
+ else if(d.cp){try{navigator.clipboard.writeText(uid)}catch(e){}toast('Identifiant copié')}
+ 
+},true);
+let VC=null;
+function pickV(){try{VC=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang))||null}catch(e){}}
+pickV();try{speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;background:#0F1A2B;color:#fff;border:1px solid #19E3C0;border-radius:12px;padding:12px;z-index:20;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none'},5000)}
+function say(t){
+ const msg='Le son ne démarre pas. Ouvre le lien de l’application dans Chrome, vérifie le volume et la voix arabe (Réglages > Langue > Synthèse vocale).';
+ const fb=()=>{try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t));a.onerror=()=>toast(msg);const p=a.play();if(p&&p.catch)p.catch(()=>toast(msg))}catch(e){toast(msg)}};
+ if(!('speechSynthesis' in window)){fb();return}
+ try{
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  pickV();const u=new SpeechSynthesisUtterance(t);
+  if(VC){u.voice=VC;u.lang=VC.lang}else u.lang='ar-SA';
+  u.rate=.85;u.volume=1;let ok=false;
+  u.onstart=()=>{ok=true};u.onerror=()=>{if(!ok)fb()};
+  setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fb()}},60);
+  setTimeout(()=>{if(!ok&&!speechSynthesis.speaking)fb()},2500);
+ }catch(e){fb()}}
+function audioView(){let v=[];try{v=speechSynthesis.getVoices()}catch(e){}return `<h1>Test audio</h1><div class='note'>Synthèse vocale : ${'speechSynthesis' in window?'oui':'NON'}<br>Voix trouvées : ${v.length}<br>Voix arabes : ${v.filter(x=>/^ar/i.test(x.lang)).map(x=>x.name+' ('+x.lang+')').join(', ')||'aucune'}<br>Navigateur : ${navigator.userAgent.slice(0,110)}</div><div class='c'><button class='btn' data-s='السَّلَامُ عَلَيْكُمْ'>🔊 Tester le son</button></div>`}
+addEventListener('hashchange',render);
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();
+</script><script>
+const T=s=>s.trim().split('\n').map(l=>l.split('|'));
+const LANGS={ar:{n:'العربية',s:'Arabe',i:'🌍',tts:'ar-SA',gt:'ar'},en:{n:'English (US)',s:'Anglais américain',i:'🇺🇸',tts:'en-US',gt:'en'},pt:{n:'Português',s:'Portugais',i:'🇵🇹',tts:'pt-PT',gt:'pt-PT'}};
+let CUR=ST.get('ar_lang')||'',PICK=!CUR,RATE=Number(ST.get('ar_rate'))||.85,weak=[],sub2='Salutations';
+const ARLV=LEVELS.slice(),TAB_AR=TABS.slice(),DECK_AR=deck.slice();
+TAB_AR.splice(TAB_AR.length-1,0,['chercher','Chercher']);
+const TAB_X=[['parcours','Parcours'],['themes','Thèmes'],['dial2','Dialogues'],['chercher','Chercher'],['cartes','Cartes'],['premium','Premium']];
+const TH={'Salutations':'sal','Se présenter':'intro','Phrases utiles':'util','Nombres':'nb','Famille':'fam','Couleurs':'col','Jours':'jr','Verbes et phrases':'verbes','Marché':'marche','Voyage':'voyage','Santé':'sante','Travail':'travail','Expressions courantes':'expr','Grammaire':'gram','Avancé':'adv'};
+const INTRO={sal:'Dire bonjour ouvre toutes les portes. Répète chaque phrase à voix haute.',intro:'Apprends à te présenter : nom, origine, métier. Remplace le nom par le tien.',util:'Les phrases de survie : poli, clair, utile partout.',nb:'Compte de 1 à 10, puis 100 et 1000. Utile pour les prix.',fam:'Les membres de la famille : des mots que tu vas utiliser tous les jours.',col:'Les couleurs de base.',jr:'Les jours de la semaine et le temps (aujourd’hui, demain, hier).',verbes:'Les verbes les plus utiles dans de vraies phrases : être, avoir, vouloir, aller.',marche:'Acheter, négocier, payer : ton vocabulaire du marché.',voyage:'Aéroport, bus, taxi, hôtel : pour voyager sans stress.',sante:'Dire où tu as mal et demander de l’aide.',travail:'Chercher un emploi, passer un entretien, parler à ton chef.',expr:'Les expressions que les gens disent vraiment, comme un natif.',gram:'Les règles essentielles, une phrase d’exemple à chaque fois.',adv:'Des phrases plus riches pour parler comme à l’aise.'};
+const C={en:{P:{
+sal:T(`Hello|hé-lo|Bonjour / Salut
+Hi, what’s up?|haï, ouats eup|Salut, quoi de neuf ?
+Good morning|goud mor-nin|Bonjour (le matin)
+Good afternoon|goud af-teur-noun|Bonjour (l’après-midi)
+Good evening|goud ive-nin|Bonsoir
+Good night|goud naït|Bonne nuit
+How are you?|hao ar you|Comment vas-tu ?
+I’m fine, thank you|aïm faïn, thank you|Je vais bien, merci
+And you?|and you|Et toi ?
+Nice to meet you|naïs tou mite you|Enchanté
+See you later|si you lé-teur|À plus tard
+Goodbye|goud-baï|Au revoir`),
+intro:T(`My name is Mavungu|maï néme iz ma-voun-gou|Je m’appelle Mavungu
+Where are you from?|wère ar you fromm|D’où viens-tu ?
+I am from Africa|aï am fromm a-fri-ka|Je viens d’Afrique
+I live in Abidjan|aï liv in a-bi-djan|J’habite à Abidjan
+I am twenty-five years old|aï am touen-ti-faïve yirz old|J’ai vingt-cinq ans
+I work as a driver|aï weurk az a draï-veur|Je travaille comme chauffeur
+I speak French and Lingala|aï spik frentch and lin-ga-la|Je parle français et lingala
+I am learning English|aï am leur-nin in-glich|J’apprends l’anglais
+This is my friend Amina|dis iz maï frend a-mi-na|Voici mon amie Amina`),
+util:T(`Please|pliz|S’il te plaît
+Thank you very much|thank you vé-ri meutch|Merci beaucoup
+You’re welcome|yor wel-kome|De rien
+Excuse me|ik-skiouz mi|Excusez-moi
+I’m sorry|aïm so-ri|Je suis désolé
+I don’t understand|aï dont eun-deur-stand|Je ne comprends pas
+Can you repeat, please?|kan you ri-pite pliz|Pouvez-vous répéter ?
+Speak slowly, please|spik slo-li pliz|Parlez lentement, s’il vous plaît
+What does this mean?|ouat daz dis mine|Que veut dire ceci ?
+Where is the bathroom?|wère iz the bath-roum|Où sont les toilettes ?
+I need help|aï nid help|J’ai besoin d’aide
+I’m hungry|aïm heun-gri|J’ai faim`),
+nb:T(`One|ouane|1
+Two|tou|2
+Three|thri|3
+Four|fore|4
+Five|faïve|5
+Six|six|6
+Seven|sé-vene|7
+Eight|éit|8
+Nine|naïne|9
+Ten|tène|10
+One hundred|ouane heun-dred|100
+One thousand|ouane thao-zend|1000`),
+fam:T(`mother|meu-dheur|mère
+father|fa-dheur|père
+brother|breu-dheur|frère
+sister|sis-teur|sœur
+son|sone|fils
+daughter|do-teur|fille
+husband|heuz-bend|mari
+wife|ouaïf|épouse`),
+col:T(`white|ouaït|blanc
+black|blak|noir
+red|red|rouge
+blue|blou|bleu
+green|grine|vert
+yellow|yé-lo|jaune`),
+jr:T(`Monday|monn-dé|lundi
+Tuesday|tiouz-dé|mardi
+Wednesday|wen-z-dé|mercredi
+Thursday|theurz-dé|jeudi
+Friday|fraï-dé|vendredi
+Saturday|sa-teur-dé|samedi
+Sunday|sonn-dé|dimanche
+today|tou-dé|aujourd’hui
+tomorrow|tou-mo-ro|demain`),
+verbes:T(`I am a student|aï am a stiou-dent|Je suis étudiant
+She is at home|chi iz at home|Elle est à la maison
+We are friends|oui ar frendz|Nous sommes amis
+I have a car|aï hav a car|J’ai une voiture
+I want some water|aï wont somm wo-teur|Je veux de l’eau
+I need money|aï nid meu-ni|J’ai besoin d’argent
+I like music|aï laïk miou-zik|J’aime la musique
+I go to work every day|aï go tou weurk év-ri dé|Je vais au travail chaque jour
+Do you speak English?|dou you spik in-glich|Parles-tu anglais ?
+Can you help me?|kan you help mi|Peux-tu m’aider ?`),
+marche:T(`How much is this?|hao meutch iz dis|C’est combien ?
+It’s too expensive|its tou ik-spen-siv|C’est trop cher
+Can you lower the price?|kan you lo-eur the praïs|Pouvez-vous baisser le prix ?
+I’ll take it|aïl téke it|Je le prends
+Do you accept mobile money?|dou you ak-sept mo-baïl meu-ni|Acceptez-vous le mobile money ?
+Keep the change|kip the tchéndj|Gardez la monnaie
+Do you have change?|dou you hav tchéndj|Avez-vous la monnaie ?
+Two kilos of tomatoes, please|tou ki-loz ov to-mé-toz pliz|Deux kilos de tomates, s’il vous plaît`),
+voyage:T(`Where is the airport?|wère iz the èr-port|Où est l’aéroport ?
+I have a reservation|aï hav a rè-zeur-vé-chone|J’ai une réservation
+What time does the bus leave?|ouat taïm daz the beus liv|À quelle heure part le bus ?
+This is my passport|dis iz maï pass-port|Voici mon passeport
+Where can I find a taxi?|wère kan aï faïnd a tak-si|Où trouver un taxi ?
+Turn left / right|teurn left / raït|Tourne à gauche / droite
+Go straight|go stréte|Va tout droit
+I’m lost|aïm lost|Je suis perdu`),
+sante:T(`I don’t feel well|aï dont fil wel|Je ne me sens pas bien
+I have a headache|aï hav a hèd-éke|J’ai mal à la tête
+I have a fever|aï hav a fi-veur|J’ai de la fièvre
+It hurts here|it heurts hir|J’ai mal ici
+I need a doctor|aï nid a dok-teur|J’ai besoin d’un médecin
+Where is the hospital?|wère iz the hos-pi-tal|Où est l’hôpital ?`),
+travail:T(`I’m looking for a job|aïm lou-kin for a djob|Je cherche un emploi
+I have five years of experience|aï hav faïve yirz ov ik-spi-ri-ens|J’ai cinq ans d’expérience
+What time is the meeting?|ouat taïm iz the mi-tin|À quelle heure est la réunion ?
+Safety first|séf-ti feurst|La sécurité d’abord
+Please wear your helmet|pliz wèr yor hel-mit|Portez votre casque, s’il vous plaît
+I’ll send you my CV|aïl send you maï si-vi|Je vous envoie mon CV
+How much is the salary?|hao meutch iz the sa-la-ri|Quel est le salaire ?`),
+expr:T(`No problem|no pro-blem|Pas de souci
+Take care|téke kèr|Prends soin de toi
+Just a moment|djeust a mo-ment|Un instant
+Sounds good|saoundz goud|Ça me va
+Of course|ov kors|Bien sûr
+Let’s go|lets go|Allons-y
+Long time no see|long taïm no si|Ça fait longtemps
+I’m kidding|aïm ki-din|Je plaisante
+Good luck|goud leuk|Bonne chance
+Hang in there|hang in dèr|Tiens bon`),
+gram:T(`I eat, he eats|aï it, hi its|Présent : on ajoute -s à he / she / it
+Do you work? He doesn’t work|dou you weurk, hi da-zent weurk|Questions avec do / does, négation avec don’t / doesn’t
+I worked yesterday|aï weurkt yès-teur-dé|Passé : verbe + -ed
+I went to the market|aï went tou the mar-kit|Passé irrégulier : go devient went
+I will call you tomorrow|aï wil kol you tou-mo-ro|Futur : will + verbe
+There is a book, there are books|dèr iz a bouk, dèr ar bouks|Il y a : there is (un) / there are (plusieurs)
+I can speak, I must go|aï kan spik, aï meust go|can = pouvoir, must = devoir, puis le verbe sans to`),
+adv:T(`If I had money, I would travel|if aï had meu-ni aï woud tra-vel|Condition : if + passé, would + verbe
+I have been learning for a month|aï hav bin leur-nin for a monnth|Have + participe passé : depuis un mois
+She is taller than me|chi iz to-leur dan mi|Comparatif : -er than
+Could you tell me where the station is?|koud you tel mi wère the sté-chone iz|Question très polie
+I’d like to make a reservation|aïd laïk tou méke a rè-zeur-vé-chone|Demande polie : I’d like to`)},
+dial:[['Au marché',T(`Good morning, Mama Ngozi. How much are the tomatoes?|goud mor-nin ma-ma ngo-zi. hao meutch ar the to-mé-toz|Kofi : Bonjour Mama Ngozi. Combien les tomates ?
+Five hundred francs a kilo|faïve heun-dred frankz a ki-lo|Ngozi : Cinq cents francs le kilo
+That’s too expensive. Can you lower the price?|dats tou ik-spen-siv. kan you lo-eur the praïs|Kofi : C’est trop cher. Vous baissez le prix ?
+For you, four hundred. Take two kilos|for you, fore heun-dred. téke tou ki-loz|Ngozi : Pour toi, quatre cents. Prends deux kilos
+Deal! Do you accept mobile money?|dil. dou you ak-sept mo-baïl meu-ni|Kofi : D’accord ! Vous acceptez le mobile money ?`)],
+['Faire connaissance',T(`Hi, I’m Georges. What’s your name?|haï aïm djordj. ouats yor néme|Georges : Salut, je suis Georges. Comment t’appelles-tu ?
+My name is Amina. Nice to meet you|maï néme iz a-mi-na. naïs tou mite you|Amina : Je m’appelle Amina. Enchantée
+Where are you from?|wère ar you fromm|Georges : D’où viens-tu ?
+I’m from Dakar, but I live in Abidjan now|aïm fromm da-kar beut aï liv in a-bi-djan nao|Amina : Je viens de Dakar mais j’habite à Abidjan`)],
+['Chez le médecin',T(`What’s the problem, Moussa?|ouats the pro-blem mou-sa|Dr Mbemba : Quel est le problème, Moussa ?
+I have a fever and a headache|aï hav a fi-veur and a hèd-éke|Moussa : J’ai de la fièvre et mal à la tête
+Since when?|sins ouen|Dr Mbemba : Depuis quand ?
+Since yesterday|sins yès-teur-dé|Moussa : Depuis hier
+Take this medicine twice a day|téke dis mé-di-sine touaïs a dé|Dr Mbemba : Prenez ce médicament deux fois par jour`)],
+['Entretien d’embauche',T(`Tell me about yourself|tel mi a-baout yor-self|M. Okafor : Parlez-moi de vous
+I have five years of experience in logistics|aï hav faïve yirz ov ik-spi-ri-ens in lo-djis-tiks|Nadège : J’ai cinq ans d’expérience en logistique
+Why do you want this job?|ouaï dou you wont dis djob|M. Okafor : Pourquoi voulez-vous ce poste ?
+I’m hard-working and I learn fast|aïm hard-weur-kin and aï leurn fast|Nadège : Je suis travailleuse et j’apprends vite`)]]},
+pt:{P:{
+sal:T(`Olá|o-la|Bonjour / Salut
+Bom dia|bon di-a|Bonjour (le matin)
+Boa tarde|bo-a tar-de|Bon après-midi
+Boa noite|bo-a noï-te|Bonsoir / Bonne nuit
+Como está?|ko-mo ich-ta|Comment allez-vous ?
+Tudo bem?|tou-do bèïn|Ça va ?
+Estou bem, obrigado|ich-to bèïn o-bri-ga-do|Je vais bien, merci (obrigada si tu es une femme)
+E você?|i vo-cé|Et vous ?
+Muito prazer|moïn-to pra-zèr|Enchanté
+Até logo|a-té lo-go|À bientôt
+Adeus|a-déouch|Au revoir`),
+intro:T(`Chamo-me Mavungu|cha-mou-me ma-voun-gou|Je m’appelle Mavungu
+De onde és?|de on-de èch|D’où viens-tu ?
+Sou de África|so de a-fri-ka|Je viens d’Afrique
+Moro em Luanda|mo-ro èïn louan-da|J’habite à Luanda
+Tenho vinte e cinco anos|tè-gnou vin-te i sin-ko a-nouch|J’ai vingt-cinq ans
+Trabalho como motorista|tra-ba-liou ko-mo mo-tou-rich-ta|Je travaille comme chauffeur
+Falo francês e lingala|fa-lou fran-cèch i lin-ga-la|Je parle français et lingala
+Estou a aprender português|ich-to a a-pren-dér por-tou-guèch|J’apprends le portugais
+Este é o meu amigo Kofi|èch-te è ou mèou a-mi-gou ko-fi|Voici mon ami Kofi`),
+util:T(`Por favor|pour fa-vor|S’il vous plaît
+Muito obrigado|moïn-to o-bri-ga-do|Merci beaucoup
+De nada|de na-da|De rien
+Com licença|kon li-sèn-sa|Excusez-moi
+Desculpe|dich-koul-pe|Pardon / Désolé
+Não percebo|nãou per-sé-bou|Je ne comprends pas
+Pode repetir?|po-de re-pe-tir|Pouvez-vous répéter ?
+Fale devagar, por favor|fa-le de-va-gar pour fa-vor|Parlez lentement, s’il vous plaît
+O que significa isto?|ou ke sig-ni-fi-ka ich-tou|Que signifie ceci ?
+Onde fica a casa de banho?|on-de fi-ka a ka-za de ba-gnou|Où sont les toilettes ?
+Preciso de ajuda|pre-si-zou de a-jou-da|J’ai besoin d’aide
+Tenho fome|tè-gnou fo-me|J’ai faim`),
+nb:T(`Um|oun|1
+Dois|doïch|2
+Três|trèch|3
+Quatro|koua-tro|4
+Cinco|sin-ko|5
+Seis|sèïch|6
+Sete|sè-te|7
+Oito|oï-to|8
+Nove|nô-ve|9
+Dez|dèch|10
+Cem|sèïn|100
+Mil|mil|1000`),
+fam:T(`mãe|mãïn|mère
+pai|païe|père
+irmão|ir-mãou|frère
+irmã|ir-mã|sœur
+filho|fi-liou|fils
+filha|fi-lia|fille
+marido|ma-ri-do|mari
+esposa|ich-po-za|épouse`),
+col:T(`branco|bran-ko|blanc
+preto|pré-tou|noir
+vermelho|ver-mè-liou|rouge
+azul|a-zoul|bleu
+verde|vèr-de|vert
+amarelo|a-ma-rè-lou|jaune`),
+jr:T(`segunda-feira|se-goun-da fèï-ra|lundi
+terça-feira|tér-sa fèï-ra|mardi
+quarta-feira|koua-r-ta fèï-ra|mercredi
+quinta-feira|kin-ta fèï-ra|jeudi
+sexta-feira|sèch-ta fèï-ra|vendredi
+sábado|sa-ba-do|samedi
+domingo|do-min-gou|dimanche
+hoje|o-je|aujourd’hui
+amanhã|a-ma-gnã|demain`),
+verbes:T(`Sou estudante|so ich-tou-dan-te|Je suis étudiant (ser : identité)
+Estou em casa|ich-to èïn ka-za|Je suis à la maison (estar : lieu, état)
+Nós somos amigos|noch so-mouch a-mi-gouch|Nous sommes amis
+Tenho um carro|tè-gnou oun ka-rou|J’ai une voiture
+Quero água|kè-rou a-goua|Je veux de l’eau
+Preciso de dinheiro|pre-si-zou de di-gnèï-rou|J’ai besoin d’argent
+Gosto de música|gôch-tou de mou-zi-ka|J’aime la musique
+Vou ao trabalho todos os dias|vo aou tra-ba-liou to-douch ouch di-ach|Je vais au travail chaque jour
+Fala inglês?|fa-la in-glèch|Parlez-vous anglais ?
+Pode ajudar-me?|po-de a-jou-dar-me|Pouvez-vous m’aider ?`),
+marche:T(`Quanto custa isto?|kouan-tou koucha ich-tou|C’est combien ?
+É muito caro|è moïn-to ka-rou|C’est trop cher
+Pode baixar o preço?|po-de baï-char ou pré-sou|Pouvez-vous baisser le prix ?
+Levo este|lé-vou èch-te|Je prends celui-ci
+Aceita mobile money?|a-sèï-ta mo-baïl meu-ni|Acceptez-vous le mobile money ?
+Fique com o troco|fi-ke kon ou tro-kou|Gardez la monnaie
+Tem troco?|tèïn tro-kou|Avez-vous la monnaie ?
+Dois quilos de tomate, por favor|doïch ki-louch de to-ma-te pour fa-vor|Deux kilos de tomates, s’il vous plaît`),
+voyage:T(`Onde fica o aeroporto?|on-de fi-ka ou a-è-ro-por-tou|Où est l’aéroport ?
+Tenho uma reserva|tè-gnou ou-ma re-zèr-va|J’ai une réservation
+A que horas sai o autocarro?|a ke o-rach saï ou aou-to-ka-rrou|À quelle heure part le bus ?
+Aqui está o meu passaporte|a-ki ich-ta ou mèou pa-sa-por-te|Voici mon passeport
+Onde encontro um táxi?|on-de en-kon-tro oun ta-xi|Où trouver un taxi ?
+Vire à esquerda / direita|vi-re a ich-kèr-da / di-rèï-ta|Tourne à gauche / droite
+Siga em frente|si-ga èïn fren-te|Va tout droit
+Estou perdido|ich-to per-di-do|Je suis perdu`),
+sante:T(`Não me sinto bem|nãou me sin-to bèïn|Je ne me sens pas bien
+Tenho dor de cabeça|tè-gnou dor de ka-bé-sa|J’ai mal à la tête
+Tenho febre|tè-gnou fè-bre|J’ai de la fièvre
+Dói aqui|doï a-ki|J’ai mal ici
+Preciso de um médico|pre-si-zou de oun mé-di-kou|J’ai besoin d’un médecin
+Onde fica o hospital?|on-de fi-ka ou och-pi-tal|Où est l’hôpital ?`),
+travail:T(`Estou à procura de emprego|ich-to a pro-kou-ra de èïn-pré-gou|Je cherche un emploi
+Tenho cinco anos de experiência|tè-gnou sin-ko a-nouch de ich-pé-ri-èn-sia|J’ai cinq ans d’expérience
+A que horas é a reunião?|a ke o-rach è a rè-ou-niãou|À quelle heure est la réunion ?
+Segurança em primeiro lugar|se-gou-ran-sa èïn pri-mèï-rou lou-gar|La sécurité d’abord
+Use o capacete, por favor|ou-ze ou ka-pa-sé-te pour fa-vor|Portez le casque, s’il vous plaît
+Envio-lhe o meu currículo|èn-vi-ou liè ou mèou kou-rri-kou-lou|Je vous envoie mon CV
+Quanto é o salário?|kouan-tou è ou sa-la-riou|Quel est le salaire ?`),
+expr:T(`Tudo bem|tou-do bèïn|D’accord / Ça va
+Sem problema|sèïn pro-blé-ma|Pas de problème
+Cuida-te|koui-da-te|Prends soin de toi
+Um momento|oun mo-mèn-tou|Un instant
+Claro que sim|kla-rou ke sin|Bien sûr
+Vamos embora|va-mouch èïn-bo-ra|Allons-y
+Há quanto tempo!|a kouan-tou tèïn-pou|Ça fait longtemps !
+Estou a brincar|ich-to a brin-kar|Je plaisante
+Boa sorte|bo-a sor-te|Bonne chance
+Depende de ti|de-pèn-de de ti|Ça dépend de toi`),
+gram:T(`Eu falo, tu falas, ele fala|èou fa-lou, tou fa-lach, èle fa-la|Présent des verbes en -ar : -o, -as, -a
+Falei ontem|fa-lèï on-tèïn|Passé : falar devient falei, falaste, falou
+Vou falar amanhã|vo fa-lar a-ma-gnã|Futur proche : ir + infinitif
+O livro, a casa, os livros|ou li-vrou, a ka-za, ouch li-vrouch|Articles : o / a (le, la), os / as (les)
+Meu, teu, seu, nosso|mèou, tèou, sèou, nô-sou|Possessifs : mon, ton, son, notre
+Não tenho tempo|nãou tè-gnou tèïn-pou|Négation : não devant le verbe
+Há um problema|a oun pro-blé-ma|Il y a : há + nom`),
+adv:T(`Se eu tivesse dinheiro, viajaria|se èou ti-vè-se di-gnèï-rou via-ja-ri-a|Condition : se + subjonctif, conditionnel
+Ela é mais alta do que eu|è-la è maïch al-ta dou ke èou|Comparatif : mais… do que
+Pode dizer-me onde fica a estação?|po-de di-zér-me on-de fi-ka a ich-ta-sãou|Question très polie
+Gostaria de fazer uma reserva|gôch-ta-ri-a de fa-zèr ou-ma re-zèr-va|Demande polie : gostaria de
+Já trabalhei lá|ja tra-ba-liéï la|J’ai déjà travaillé là-bas`)},
+dial:[['No mercado',T(`Bom dia, Dona Esperança. Quanto custa o peixe?|bon di-a do-na ich-pe-ran-sa. kouan-tou koucha ou pèï-che|Mavungu : Bonjour Madame Esperança. Combien le poisson ?
+Mil e quinhentos kwanzas o quilo|mil i ki-gnèn-touch kouan-zach ou ki-lou|Esperança : Mille cinq cents kwanzas le kilo
+Está caro! Pode baixar o preço?|ich-ta ka-rou. po-de baï-char ou pré-sou|Mavungu : C’est cher ! Vous pouvez baisser ?
+Para si, mil. Leva dois?|pa-ra si, mil. lé-va doïch|Esperança : Pour vous, mille. Vous en prenez deux ?
+Levo dois. Aqui está o dinheiro|lé-vou doïch. a-ki ich-ta ou di-gnèï-rou|Mavungu : Je prends deux. Voici l’argent`)],
+['Apresentações',T(`Olá, eu sou o Tomás. Como te chamas?|o-la èou so ou to-mach. ko-mo te cha-mach|Tomás : Salut, je suis Tomás. Comment t’appelles-tu ?
+Chamo-me Fatou. Muito prazer|cha-mou-me fa-tou. moïn-to pra-zèr|Fatou : Je m’appelle Fatou. Enchantée
+De onde és?|de on-de èch|Tomás : D’où viens-tu ?
+Sou do Senegal, mas moro em Maputo|so dou se-ne-gal mach mo-ro èïn ma-pou-tou|Fatou : Je viens du Sénégal mais j’habite à Maputo`)],
+['No médico',T(`Qual é o problema, Joaquim?|koual è ou pro-blé-ma jo-a-kin|Dr Kiala : Quel est le problème, Joaquim ?
+Tenho febre e dor de cabeça|tè-gnou fè-bre i dor de ka-bé-sa|Joaquim : J’ai de la fièvre et mal à la tête
+Desde quando?|dèch-de kouan-do|Dr Kiala : Depuis quand ?
+Desde ontem|dèch-de on-tèïn|Joaquim : Depuis hier
+Tome este remédio duas vezes por dia|to-me èch-te re-mé-diou dou-ach vé-zech pour di-a|Dr Kiala : Prenez ce médicament deux fois par jour`)],
+['Entrevista de emprego',T(`Fale-me de si|fa-le-me de si|M. Nzinga : Parlez-moi de vous
+Tenho cinco anos de experiência em logística|tè-gnou sin-ko a-nouch de ich-pé-ri-èn-sia èïn lo-jich-ti-ka|Nadège : J’ai cinq ans d’expérience en logistique
+Porque quer este emprego?|pour-ke kèr èch-te èïn-pré-gou|M. Nzinga : Pourquoi voulez-vous ce poste ?
+Sou trabalhadora e aprendo depressa|so tra-ba-lia-dô-ra i a-pren-dou de-près-sa|Nadège : Je suis travailleuse et j’apprends vite`)]]}};
+const AR_D=[['Au marché (Moussa et Fatou)',[['السَّلَامُ عَلَيْكُمْ يَا خَالَةُ فَاطُو','as-salâmu ʿalaykum yâ khâlatu Fâtû','Moussa : Bonjour tante Fatou'],['وَعَلَيْكُمُ السَّلَامُ يَا مُوسَى، مَاذَا تُرِيدُ؟','wa ʿalaykumu s-salâm yâ Mûsâ, mâdhâ turîd ?','Fatou : Et sur toi la paix Moussa, que veux-tu ?'],['كَمْ ثَمَنُ السَّمَكِ؟','kam thamanu s-samak ?','Moussa : Combien le poisson ?'],['خَمْسَةُ آلَافٍ لِلْكِيلُو','khamsatu âlâfin lil-kîlû','Fatou : Cinq mille le kilo']]],['Chercher du travail (Ousmane et Aminata)',[['أَبْحَثُ عَنْ عَمَلٍ','abḥathu ʿan ʿamal','Ousmane : Je cherche un travail'],['هَلْ عِنْدَكَ خِبْرَةٌ؟','hal ʿindaka khibra ?','Aminata : As-tu de l’expérience ?'],['نَعَمْ، عِنْدِي خَمْسُ سَنَوَاتٍ','naʿam, ʿindî khamsu sanawât','Ousmane : Oui, cinq ans'],['مَتَى تَبْدَأُ؟','matâ tabda’u ?','Aminata : Quand commences-tu ?']]]];
+AR_D.forEach(d=>{DIAL.push(d);ARLV[2].ls.push({t:'Dialogue : '+d[0],i:'Lis le dialogue à voix haute avec 🔊, puis réponds.',pool:d[1],all:allD})});
+const allCur=()=>CUR==='ar'?DECK_AR:(C[CUR].ALL||(C[CUR].ALL=Object.values(C[CUR].P).flat()));
+function saveWeak(){ST.set('ar_weak_'+CUR,JSON.stringify(weak.slice(0,30)))}
+function addWeak(it){if(it&&!weak.some(x=>x[0]===it[0])){weak.unshift(it);saveWeak()}}
+function buildLang(code){
+ LEVELS.length=0;
+ if(code==='ar')ARLV.forEach(l=>LEVELS.push(l));
+ else{const c=C[code],A=Object.values(c.P).flat();c.ALL=A;
+  const L=k=>({t:Object.keys(TH).find(n=>TH[n]===k),i:INTRO[k],pool:c.P[k],all:A});
+  LEVELS.push({n:'Niveau 1 · Débutant',ls:['sal','intro','util','nb','fam','col','jr'].map(L)},
+  {n:'Niveau 2 · Élémentaire',ls:['verbes','marche','voyage','sante'].map(L)},
+  {n:'Niveau 3 · Intermédiaire',ls:['travail','expr','gram'].map(L).concat(c.dial.map(d=>({t:'Dialogue : '+d[0],i:'Lis le dialogue à voix haute avec 🔊, puis réponds.',pool:d[1],all:A})))},
+  {n:'Niveau 4 · Avancé',ls:[L('adv'),{t:'Défi final',i:'12 expressions au hasard : montre ce que tu sais !',pool:shuf(A).slice(0,12),all:A}]})}
+ flat.length=0;LEVELS.forEach(l=>flat.push(...l.ls));flat.forEach((l,k)=>l.id='L'+k);
+ CUR=code;ST.set('ar_lang',code);PICK=false;
+ prog={};try{prog=JSON.parse(ST.get('ar_prog_'+code)||(code==='ar'?ST.get('ar_prog'):'')||'{}')}catch(e){}
+ weak=[];try{weak=JSON.parse(ST.get('ar_weak_'+code)||'[]')}catch(e){}
+ TABS.length=0;(code==='ar'?TAB_AR:TAB_X).forEach(t=>TABS.push(t));
+ tab='parcours';LS=null;deck=allCur().slice();cur=null;shown=false;score={ok:0,no:0};pickV();render()}
+function rows(list){if(CUR==='ar'||!CUR)return list.map(x=>`<div class='row'><button class='spk' aria-label='Écouter' data-s='${x[0]}'>🔊</button><div class='fr'><b>${x[1]}</b><small>${x[2]}</small></div><span class='ar'>${x[0]}</span></div>`).join('');
+ return list.map(x=>`<div class='row'><button class='spk' aria-label='Écouter' data-s='${x[0].replace(/'/g,'’')}'>🔊</button><div class='fr'><b class='tl'>${x[0]}</b><small>${x[1]} · ${x[2]}</small></div></div>`).join('')}
+const _qs=qsFor;qsFor=l=>{const qs=_qs(l);let n=0;qs.forEach(q=>{if(q.s&&!q.ar&&n<2&&Math.random()<.6){n++;q.p=`<div class='c small'>Écoute, puis choisis le sens</div><div class='big2'>🎧</div>`}});return qs};
+const _pv=VIEWS.parcours;
+VIEWS.parcours=()=>{if(LS)return _pv();const b=weak.length>=3?`<button class='les' data-weak='1'><span>🔁</span><b>À revoir : ${weak.length} mots à retravailler</b></button>`:'';return _pv().replace('</p>','</p>'+b)};
+VIEWS.themes=()=>`<h1>Thèmes</h1><div class='tabs'>${Object.keys(TH).map(k=>`<button class='chip' aria-pressed='${k===sub2}' data-x2='${k}'>${k}</button>`).join('')}</div>${rows(C[CUR].P[TH[sub2]])}`;
+VIEWS.dial2=()=>`<h1>Dialogues</h1><p class='sub'>Lis, écoute, puis rejoue la scène à voix haute.</p>${C[CUR].dial.map(d=>`<h2>${d[0]}</h2>${rows(d[1])}`).join('')}`;
+VIEWS.chercher=()=>`<h1>Dictionnaire de poche</h1><p class='sub'>Tape un mot en français : trouve comment le dire.</p><input id='q' placeholder='ex : combien, merci, médecin…' autocomplete='off'><div id='sr'></div>`;
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+document.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=nz(e.target.value.trim());$('#sr').innerHTML=q.length<2?'':(rows(allCur().filter(x=>nz(x[2]).includes(q)).slice(0,25))||`<div class='note'>Aucun résultat.</div>`)});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f\u064B-\u0652\u0670]/g,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').toLowerCase().trim();
+function sim(a,b){const m=a.length,n=b.length;if(!m||!n)return 0;const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return 1-d[m][n]/Math.max(m,n)}
+function card(){const f=$('#fc');if(!f)return;if(!cur){const p=weak.length&&Math.random()<.5?weak:deck;cur=p[Math.floor(Math.random()*p.length)]}
+ const A=CUR==='ar';
+ f.innerHTML=`<h1>Cartes de révision</h1><p class='sub'>Bien : ${score.ok} · À revoir : ${score.no}</p><div class='fc'><div class='big'>${cur[2]}</div>${shown?`<div class='${A?'ar':'tl'}' style='${A?'':'font-size:28px'}'>${cur[0]}</div><div class='small'>${cur[1]}</div><div><button class='spk' data-s='${cur[0].replace(/'/g,'’')}' aria-label='Écouter'>🔊</button> <button class='btn alt' data-mic='1' style='margin:0'>🎤 Je répète</button></div><div id='mr' class='small'></div>`:''}</div><div class='c'>${shown?`<button class='btn' data-r='1'>Je savais</button><button class='btn alt' data-r='0'>À revoir</button>`:`<button class='btn' data-show>Voir la réponse</button>`}</div>`}
+function pickV(){try{const L=LANGS[CUR||'ar'].tts.toLowerCase(),vs=speechSynthesis.getVoices();VC=vs.find(x=>x.lang.replace('_','-').toLowerCase()===L)||vs.find(x=>x.lang.toLowerCase().startsWith(L.slice(0,2)))||null}catch(e){}}
+function say(t){const g=LANGS[CUR||'ar'],msg='Le son ne démarre pas. Ouvre le lien dans Chrome, vérifie le volume et la voix de la langue (Réglages > Langue > Synthèse vocale).';
+ const fb=()=>{try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+g.gt+'&q='+encodeURIComponent(t));a.playbackRate=RATE;a.onerror=()=>toast(msg);const p=a.play();if(p&&p.catch)p.catch(()=>toast(msg))}catch(e){toast(msg)}};
+ if(!('speechSynthesis' in window)){fb();return}
+ try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();pickV();const u=new SpeechSynthesisUtterance(t);if(VC){u.voice=VC;u.lang=VC.lang}else u.lang=g.tts;u.rate=RATE;u.volume=1;let ok=false;u.onstart=()=>{ok=true};u.onerror=()=>{if(!ok)fb()};
+  setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fb()}},60);setTimeout(()=>{if(!ok&&!speechSynthesis.speaking)fb()},2500)}catch(e){fb()}}
+function audioView(){let v=[];try{v=speechSynthesis.getVoices()}catch(e){}const s={ar:'السَّلَامُ عَلَيْكُمْ',en:'Hello, how are you?',pt:'Olá, tudo bem?'}[CUR||'ar'];return `<h1>Test audio</h1><div class='note'>Synthèse vocale : ${'speechSynthesis' in window?'oui':'NON'}<br>Voix trouvées : ${v.length}<br>Voix pour cette langue : ${v.filter(x=>x.lang.toLowerCase().startsWith(LANGS[CUR||'ar'].tts.slice(0,2))).map(x=>x.name+' ('+x.lang+')').join(', ')||'aucune'}<br>Navigateur : ${navigator.userAgent.slice(0,110)}</div><div class='c'><button class='btn' data-s='${s}'>🔊 Tester le son</button></div>`}
+const speedBar=()=>`<div class='tabs' style='align-items:center;margin:0 0 10px'><small style='color:var(--mut)'>🔊 Vitesse</small>${[['🐢 Lent',.6],['Normal',.85],['⚡ Rapide',1.1]].map(s=>`<button class='chip' aria-pressed='${RATE===s[1]}' data-sp='${s[1]}'>${s[0]}</button>`).join('')}</div>`;
+const pickView=()=>`<h1>Choisis ta langue</h1><p class='sub'>Tu pourras changer à tout moment avec le bouton 🌐.</p>${Object.keys(LANGS).map(k=>`<button class='les' data-lang='${k}'><span style='font-size:30px'>${LANGS[k].i}</span><b>${LANGS[k].s}<br><small style='color:var(--mut)'>${LANGS[k].n}</small></b></button>`).join('')}<div class='note'>Un seul abonnement pour toutes les langues. Essai gratuit de ${TRIAL_DAYS} jours.</div>`;
+function render(){
+ const now=Date.now();if(now>(Number(ST.get('ar_ls'))||0))ST.set('ar_ls',String(now));
+ if(PICK||!CUR){$('#nav').innerHTML='';$('#app').innerHTML=pickView();return}
+ if(location.hash==='#expire'){ST.set('ar_t0',String(now-8*864e5));history.replaceState(null,'',location.pathname)}
+ $('#nav').innerHTML=TABS.map(t=>`<button role='tab' aria-selected='${t[0]===tab}' data-tab='${t[0]}'>${t[1]}</button>`).join('');
+ const free=['start','premium','reglages','assistante','parcours'].includes(tab);let h;
+ if(location.hash==='#audio')h=audioView();
+ else if(locked()&&!free)h=`<div class='note'><b>Ton essai gratuit est terminé.</b> Passe en Premium pour continuer.</div>`+VIEWS.premium();
+ else h=(VIEWS[tab]||VIEWS.parcours)();
+ $('#app').innerHTML=banner()+(['parcours','cartes','dial2','dialogues','themes'].includes(tab)&&!(tab==='parcours'&&LS&&LS.st==='q')&&!locked()?speedBar():'')+h;
+ if($('#fc'))card()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.opt!==undefined&&LS&&LS.st==='q'&&LS.sel!==null){const q=LS.qs[LS.i];if(q&&q.o[LS.sel]!==q.a)addWeak(allCur().find(x=>x[0]===q.a||x[2]===q.a))}
+ if(LS&&LS.st==='end'&&LS.l.id==='WEAK'){delete prog.WEAK;if(LS.stars>=2&&weak.length){weak=[];saveWeak()}}
+ if(d.r==='0'&&cur)addWeak(cur);
+ if(d.lang){if(d.lang==='pick'){PICK=true;render()}else buildLang(d.lang)}
+ else if(d.sp){RATE=Number(d.sp);ST.set('ar_rate',d.sp);render()}
+ else if(d.x2){sub2=d.x2;render()}
+ else if(d.weak){LS={l:{id:'WEAK',t:'À revoir',i:'Tes erreurs récentes : refais-les jusqu’à les retenir.',pool:weak.slice(0,12),all:allCur()},st:'intro'};tab='parcours';render();scrollTo(0,0)}
+ else if(d.mic){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Le micro n’est pas pris en charge ici. Utilise Chrome.');return}const r=new R();r.lang=LANGS[CUR].tts;r.onresult=ev=>{const w=ev.results[0][0].transcript,s=sim(norm(w),norm(cur[0]));$('#mr').textContent=(s>=.75?'✅ Très bien ! ':s>=.5?'👍 Presque : ':'🔁 Réessaie : ')+'« '+w+' »'};r.onerror=()=>toast('Micro refusé ou indisponible.');r.start();$('#mr').textContent='🎤 Je t’écoute…'}
+},true);
+verifySig(uid,ST.get('ar_sig')).then(ok=>{if(ok){PREM=true;render()}});
+if(CUR&&LANGS[CUR])buildLang(CUR);else render();
+
+</script><script>
+const AI_URL='';
+const MT={mtn:{n:'MTN MoMo (Congo)',num:'06 504 47 32',how:'Paie par MTN Mobile Money (MTN Monnaie) au numéro :'},mcx:{n:'Multicaixa Express (Angola)',num:'+244 933 45 66 37',how:'Transfère par Multicaixa Express vers le numéro :'}};
+const PRIX_AOA='';
+const THEMES=[['or','Or d’Afrique'],['nuit','Nuit futuriste'],['foret','Forêt'],['rubis','Rubis'],['jour','Jour clair']];
+let THEME=ST.get('ar_th')||'or',NAT=ST.get('ar_nat')||'fr',UI=ST.get('ar_ui')||'fr',PAYM=ST.get('ar_pm')||'mtn',PITCH=Number(ST.get('ar_pitch'))||1,CHAT=[];
+document.documentElement.dataset.th=THEME;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const gv=s=>(($(s)||{}).value||'').trim();
+const C0={en:{P:C.en.P,dial:C.en.dial},pt:{P:C.pt.P,dial:C.pt.dial}};
+const ALIGN=['intro','util','nb','fam','col','jr','verbes','marche','voyage','sante','travail','expr'];
+function poolsFor(code){const c=C0[code],o=C0[NAT];if(!c||!o||NAT===code)return c||null;
+ const P={};for(const k in c.P)P[k]=ALIGN.includes(k)&&o.P[k].length===c.P[k].length?c.P[k].map((x,i)=>[x[0],'',o.P[k][i][0]]):c.P[k];
+ return{P,dial:c.dial.map((d,j)=>{const od=o.dial[j];return[d[0],od&&od[1].length===d[1].length?d[1].map((x,i)=>[x[0],'',od[1][i][0]]):d[1]]})}}
+const _bl=buildLang;buildLang=code=>{const r=poolsFor(code);if(r){C[code].P=r.P;C[code].dial=r.dial;C[code].ALL=null}_bl(code)};
+function rows(list){if(CUR==='ar'||!CUR)return list.map(x=>`<div class='row'><button class='spk' aria-label='Écouter' data-s='${x[0]}'>🔊</button><div class='fr'><b>${x[1]}</b><small>${x[2]}</small></div><span class='ar'>${x[0]}</span></div>`).join('');
+ return list.map(x=>`<div class='row'><button class='spk' aria-label='Écouter' data-s='${x[0].replace(/'/g,'’')}'>🔊</button><div class='fr'><b class='tl'>${x[0]}</b><small>${[x[1],x[2]].filter(Boolean).join(' · ')}</small></div></div>`).join('')}
+const vname=()=>ST.get('ar_voice_'+(CUR||'ar'))||'';
+const voicesFor=()=>{try{return speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(LANGS[CUR||'ar'].tts.slice(0,2)))}catch(e){return[]}};
+function pickV(){try{const L=LANGS[CUR||'ar'].tts.toLowerCase(),vs=speechSynthesis.getVoices(),n=vname();VC=(n&&vs.find(x=>x.name===n))||vs.find(x=>x.lang.replace('_','-').toLowerCase()===L)||vs.find(x=>x.lang.toLowerCase().startsWith(L.slice(0,2)))||null}catch(e){}}
+function speak(t){const g=LANGS[CUR||'ar'],msg='Le son ne démarre pas. Ouvre le lien dans Chrome, vérifie le volume et la voix de la langue (Réglages du téléphone > Langue > Synthèse vocale).';
+ const fb=()=>{try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+g.gt+'&q='+encodeURIComponent(t));a.playbackRate=RATE;a.onerror=()=>toast(msg);const p=a.play();if(p&&p.catch)p.catch(()=>toast(msg))}catch(e){toast(msg)}};
+ if(!('speechSynthesis' in window)){fb();return}
+ try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();pickV();const u=new SpeechSynthesisUtterance(t);if(VC){u.voice=VC;u.lang=VC.lang}else u.lang=g.tts;u.rate=RATE;u.pitch=PITCH;u.volume=1;let ok=false;u.onstart=()=>{ok=true};u.onerror=()=>{if(!ok)fb()};
+  setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fb()}},60);setTimeout(()=>{if(!ok&&!speechSynthesis.speaking)fb()},2500)}catch(e){fb()}}
+say=t=>{if(locked()){toast('🔒 Le son est réservé aux abonnés Premium (essai terminé).');return}speak(t)};
+async function mkfp(u,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('SAVF|'+u+'|'+p));return[...new Uint8Array(b)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function verifySig(u,sig,fp){try{fp=fp||ST.get('ar_fp')||'';if(!sig||!fp||!(window.crypto&&crypto.subtle))return false;const k=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(sig),new TextEncoder().encode('SAV2|'+u+'|'+fp))}catch(e){return false}}
+function banner(){if(prem())return `<div class='bn ok'>⭐ Premium actif</div>`;const d=Math.max(0,Math.ceil(left()/864e5));return d>0?`<div class='bn'>Essai gratuit : ${d} jour(s) restant(s) · <button class='chip' data-tab='premium'>Passer Premium</button></div>`:`<div class='bn'>🔒 Essai terminé : son et exercices bloqués · <button class='chip' data-tab='premium'>Débloquer</button></div>`}
+const lockify=h=>h.replace(/data-les='L(\d+)'/g,(m,k)=>Number(k)<2?m:`data-lock='1'`).replace(/data-st='go'/g,`data-lock='1'`).replace(/data-weak='1'/g,`data-lock='1'`);
+const _p2=VIEWS.parcours;VIEWS.parcours=()=>locked()?lockify(_p2()):_p2();
+VIEWS.premium=()=>{if(prem())return `<h1>Premium actif ⭐</h1><p class='sub'>Merci ! Tout est débloqué.</p><div class='note'>Ton ID : <b>${uid}</b> <button class='chip' data-cp='1'>Copier</button></div>`;
+ const d=Math.max(0,Math.ceil(left()/864e5)),m=MT[PAYM],fp=ST.get('ar_fp');
+ return `<h1>Version Premium</h1><p class='sub'>${d>0?`Il te reste ${d} jour(s) d’essai gratuit.`:'Ton essai gratuit est terminé : le son, les exercices, les dialogues et les cartes sont bloqués.'}</p>
+<div class='note'><b>1. Crée ton mot de passe personnel</b><br><small>Sans lui, ton ID ne sert à personne d’autre.</small><input id='pw' type='password' placeholder='Mot de passe (6 caractères minimum)' autocomplete='new-password'><button class='btn' data-pw='1'>${fp?'Changer le mot de passe':'Enregistrer'}</button><p id='pwm' class='small'>${fp?'✅ Mot de passe enregistré.':''}</p></div>
+<div class='note'><b>2. Paie ${PRIX}</b><div class='tabs'>${Object.keys(MT).map(k=>`<button class='chip' aria-pressed='${k===PAYM}' data-pm='${k}'>${MT[k].n}</button>`).join('')}</div>${m.how}<div class='big2'>${m.num}</div>${PAYM==='mcx'?(PRIX_AOA?`Montant : ${PRIX_AOA}`:'Montant en kwanzas : demande-le sur WhatsApp.'):''}</div>
+<div class='note'><b>3. Envoie ta preuve</b><input id='pn' placeholder='Ton nom'><input id='pt' placeholder='Numéro qui a payé' inputmode='tel'><input id='px' placeholder='ID de la transaction'><button class='btn' data-pf2='1'>Envoyer sur WhatsApp</button></div>
+<div class='note'><b>4. Colle ton code d’activation</b><br><small>Ton ID : <b>${uid}</b></small> <button class='chip' data-cp='1'>Copier</button><input id='cd' placeholder='Code reçu'><button class='btn' data-act2='1'>Activer Premium</button><p id='msg'></p></div>
+<p class='c'><small>Besoin d’aide ? <a href='https://wa.me/${WA}' style='color:var(--acc)'>WhatsApp</a></small></p>`};
+VIEWS.reglages=()=>{const vs=voicesFor(),vn=vname(),L=LANGS[CUR||'ar'],smp={ar:'السَّلَامُ عَلَيْكُمْ',en:'Hello, how are you?',pt:'Olá, tudo bem?'}[CUR||'ar'];
+ const ch=(a,key,cur,lst)=>lst.map(x=>`<button class='chip' aria-pressed='${x[0]===cur}' data-${key}='${x[0]}'>${x[1]}</button>`).join('');
+ return `<h1>⚙️ Réglages</h1><h2>Thème</h2><div class='tabs'>${ch(0,'th',THEME,THEMES)}</div>
+<h2>Voix</h2><div class='note'>Voix du téléphone pour ${L.s} :<select id='vs'><option value=''>Automatique</option>${vs.map(v=>`<option value='${esc(v.name)}' ${v.name===vn?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>${vs.length?'':`<small>Aucune voix trouvée : installe-la dans Réglages du téléphone > Langue > Synthèse vocale.</small>`}
+<small>Homme ou femme : cela dépend des voix installées. Essaie-les, puis ajuste le ton.</small>
+<div class='tabs'><small>Ton</small>${ch(0,'pt',PITCH,[[.75,'Grave'],[1,'Normal'],[1.3,'Aigu']])}</div>
+<div class='tabs'><small>Vitesse</small>${ch(0,'sp',RATE,[[.6,'🐢 Lent'],[.85,'Normal'],[1.1,'⚡ Rapide']])}</div><button class='btn' data-s='${smp}'>🔊 Tester la voix</button></div>
+<h2>Langues</h2><div class='note'><b>Je parle (mes explications)</b><div class='tabs'>${ch(0,'nat',NAT,[['fr','Français'],['en','English'],['pt','Português']])}</div><small>Disponible : Français vers Arabe, Anglais, Portugais ; Portugais vers Anglais ; Anglais vers Portugais. Les autres combinaisons arrivent.</small></div>
+<div class='note'><b>Langue de l’interface</b><div class='tabs'>${ch(0,'ui',UI,[['fr','Français'],['en','English'],['pt','Português']])}</div><small>Menus et boutons ; les leçons gardent leurs explications.</small></div>
+<h2>Compte</h2><div class='note'>Ton ID : <b>${uid}</b> <button class='chip' data-cp='1'>Copier</button><br><small>${prem()?'⭐ Premium actif':'Version gratuite'}</small></div>
+<div class='note'><b>Se connecter avec mon ID</b> (nouveau téléphone)<input id='li' placeholder='Ton ID'><input id='lp' type='password' placeholder='Ton mot de passe'><input id='lc' placeholder='Ton code d’activation'><button class='btn' data-login='1'>Se connecter</button><p id='lm'></p><small>Une autre personne doit demander son propre ID : un code ne sert qu’à un seul ID.</small></div>
+<button class='btn alt' data-tab='assistante'>🤖 Ouvrir l’assistante</button>`};
+const KB=[
+{k:['partag','ami','donner','autre personne','famille'],a:'Chaque personne doit avoir son propre ID et son propre mot de passe : elle installe l’application, ouvre l’onglet Premium et demande son code sur WhatsApp. Un code ne sert qu’à un seul ID.'},
+{k:['telephone','nouveau tel','changer de tel','reconnect'],a:'Sur un nouveau téléphone : ouvre ⚙️ Réglages > Compte > « Se connecter avec mon ID », puis entre ton ID, ton mot de passe et ton code d’activation.'},
+{k:['id ','identifiant','mot de passe','mdp'],a:'Ton ID est dans ⚙️ Réglages > Compte. Ton mot de passe se crée dans l’onglet Premium (étape 1). Si tu l’oublies, écris-nous sur WhatsApp : tu recevras un nouvel ID.'},
+{k:['code','activ'],a:'Colle le code en entier, sans espace. Il ne marche que pour ton ID et ton mot de passe. Si ça échoue, vérifie ton ID dans Réglages > Compte, puis redemande-le sur WhatsApp.'},
+{k:['payer','paiement','prix','premium','abonn','acheter','multicaixa','momo'],a:'Premium coûte 3 000 FCFA. Onglet Premium : crée ton mot de passe, paie par MTN Mobile Money (Congo) ou Multicaixa Express (Angola), envoie ta preuve par WhatsApp, puis colle le code reçu.'},
+{k:['son','audio','voix','entend','muet'],a:'Si le son ne sort pas : 1) ouvre l’application dans Chrome ; 2) monte le volume ; 3) installe la voix de la langue (Réglages du téléphone > Langue > Synthèse vocale > Google > Installer les données vocales) ; 4) choisis une autre voix dans ⚙️ Réglages. Pour diagnostiquer, ajoute #audio à la fin du lien.'},
+{k:['essai','gratuit','30 jours','bloqu'],a:'L’essai gratuit dure 30 jours. Ensuite, le son, les exercices, les dialogues, les cartes et le dictionnaire sont bloqués. Il reste un aperçu du parcours, les réglages et cette assistante. Premium débloque tout.'},
+{k:['progress','perdu','efface','recommenc'],a:'Ta progression est enregistrée sur ton téléphone. Si tu effaces les données de l’application, elle est perdue : ne vide pas le stockage du navigateur.'},
+{k:['install','apk','android','ecran d accueil'],a:'Ouvre le lien dans Chrome, puis menu ⋮ > « Ajouter à l’écran d’accueil ». Pour un fichier APK, utilise pwabuilder.com avec ton lien.'},
+{k:['micro','prononc','repet'],a:'Le bouton 🎤 est dans l’onglet Cartes, après « Voir la réponse ». Utilise Chrome et autorise le micro.'},
+{k:['theme','couleur','mode'],a:'Va dans ⚙️ Réglages > Thème : Or d’Afrique, Nuit futuriste, Forêt, Rubis ou Jour clair.'},
+{k:['langue','portugais','anglais','arabe','francais'],a:'Change la langue étudiée avec le bouton 🌐, et la langue de tes explications (« Je parle ») ou de l’interface dans ⚙️ Réglages.'},
+{k:['merci','bonjour','salut'],a:'Avec plaisir ! Pose-moi ta question.'}];
+function local(q){const n=nz(q),m=n.match(/comment (?:dit[- ]on|dire)\s+(.+?)\s*\??$/),term=m?m[1].replace(/^(le |la |les |un |une )/,''):null;
+ if(term){const f=allCur().filter(x=>nz(x[2]).includes(term)).slice(0,4);if(f.length)return{t:`Voici comment le dire en ${LANGS[CUR].s} :`,h:rows(f)}}
+ const hit=KB.find(e=>e.k.some(w=>new RegExp('(^|[^a-z0-9])'+w).test(n)));if(hit)return{t:hit.a};
+ const f=n.length>2?allCur().filter(x=>nz(x[2]).includes(n)).slice(0,4):[];if(f.length)return{t:'J’ai trouvé ceci :',h:rows(f)};
+ return{t:'Je n’ai pas bien compris. Essaie : « le son ne marche pas », « comment payer », « comment dit-on merci ». Sinon écris-nous sur WhatsApp.',h:`<a class='btn' href='https://wa.me/${WA}' style='display:inline-block;text-decoration:none'>Écrire sur WhatsApp</a>`}}
+const chatHtml=()=>CHAT.map(m=>`<div class='bub ${m.r}'>${esc(m.t)}${m.h||''}</div>`).join('')||`<div class='bub a'>Bonjour ! Je peux t’aider pour le son, le paiement, ton ID, ou te dire comment dire un mot. 🌍</div>`;
+const upd=()=>{if($('#chat'))$('#chat').innerHTML=chatHtml()};
+async function ask(q){if(!q)return;CHAT.push({r:'u',t:q});CHAT.push({r:'a',t:'…'});upd();let a=null;
+ if(AI_URL&&prem()){try{const r=await fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:CHAT.filter(m=>m.t!=='…').slice(-8).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t})),uid,fp:ST.get('ar_fp'),sig:ST.get('ar_sig'),lang:CUR,nat:NAT})});const j=await r.json();if(j.reply)a={r:'a',t:j.reply}}catch(e){}}
+ const x=a||Object.assign({r:'a'},local(q));CHAT[CHAT.length-1]=x;upd()}
+VIEWS.assistante=()=>`<h1>🤖 Assistante</h1><p class='sub'>Pose ta question : problème, paiement, ou « comment dit-on… ».</p><div id='chat'>${chatHtml()}</div><div class='tabs'>${['Le son ne marche pas','Comment payer ?','Changer de téléphone','Comment dit-on merci ?'].map(q=>`<button class='chip' data-ask='${q}'>${q}</button>`).join('')}</div><input id='ai' placeholder='Écris ta question…' autocomplete='off'><button class='btn' data-send='1'>Envoyer</button>`;
+const UIT={en:{'Parcours':'Path','Thèmes':'Topics','Dialogues':'Dialogues','Chercher':'Search','Cartes':'Cards','Assistante':'Assistant','Départ':'Start','Phrases':'Phrases','Verbes':'Verbs','Grammaire':'Grammar','Avancé':'Advanced','Mots':'Words','Commencer l’exercice':'Start exercise','Continuer':'Continue','Recommencer':'Try again','Leçon suivante':'Next lesson','← Parcours':'← Path','Voir la réponse':'Show answer','Je savais':'I knew it','À revoir':'Review','Activer Premium':'Activate Premium','Passer Premium':'Go Premium','Débloquer':'Unlock','Envoyer':'Send','Enregistrer':'Save','Copier':'Copy','Se connecter':'Log in','Ton parcours':'Your path','Choisis ta langue':'Choose your language','Version Premium':'Premium version','⚙️ Réglages':'⚙️ Settings','Thème':'Theme','Voix':'Voice','Langues':'Languages','Compte':'Account','Cartes de révision':'Review cards','Dictionnaire de poche':'Pocket dictionary','Niveau 1 · Débutant':'Level 1 · Beginner','Niveau 2 · Élémentaire':'Level 2 · Elementary','Niveau 3 · Intermédiaire':'Level 3 · Intermediate','Niveau 4 · Avancé':'Level 4 · Advanced','Bravo !':'Well done!','Presque !':'Almost!','Correct !':'Correct!','🔊 Vitesse':'🔊 Speed','🐢 Lent':'🐢 Slow','Normal':'Normal','⚡ Rapide':'⚡ Fast','Grave':'Low','Aigu':'High','Ton':'Pitch','Vitesse':'Speed','Français':'French','🤖 Assistante':'🤖 Assistant','Envoyer sur WhatsApp':'Send on WhatsApp'},
+pt:{'Parcours':'Percurso','Thèmes':'Temas','Dialogues':'Diálogos','Chercher':'Procurar','Cartes':'Cartões','Assistante':'Assistente','Départ':'Início','Phrases':'Frases','Verbes':'Verbos','Grammaire':'Gramática','Avancé':'Avançado','Mots':'Palavras','Commencer l’exercice':'Começar o exercício','Continuer':'Continuar','Recommencer':'Recomeçar','Leçon suivante':'Próxima lição','← Parcours':'← Percurso','Voir la réponse':'Ver a resposta','Je savais':'Eu sabia','À revoir':'Rever','Activer Premium':'Ativar Premium','Passer Premium':'Passar a Premium','Débloquer':'Desbloquear','Envoyer':'Enviar','Enregistrer':'Guardar','Copier':'Copiar','Se connecter':'Entrar','Ton parcours':'O teu percurso','Choisis ta langue':'Escolhe a tua língua','Version Premium':'Versão Premium','⚙️ Réglages':'⚙️ Definições','Thème':'Tema','Voix':'Voz','Langues':'Línguas','Compte':'Conta','Cartes de révision':'Cartões de revisão','Dictionnaire de poche':'Dicionário de bolso','Niveau 1 · Débutant':'Nível 1 · Iniciante','Niveau 2 · Élémentaire':'Nível 2 · Elementar','Niveau 3 · Intermédiaire':'Nível 3 · Intermédio','Niveau 4 · Avancé':'Nível 4 · Avançado','Bravo !':'Parabéns!','Presque !':'Quase!','Correct !':'Correto!','🔊 Vitesse':'🔊 Velocidade','🐢 Lent':'🐢 Lento','Normal':'Normal','⚡ Rapide':'⚡ Rápido','Grave':'Grave','Aigu':'Agudo','Ton':'Tom','Vitesse':'Velocidade','Français':'Francês','🤖 Assistante':'🤖 Assistente','Envoyer sur WhatsApp':'Enviar por WhatsApp'}};
+function applyUI(){if(UI==='fr'||!UIT[UI])return;const D=UIT[UI],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const s=n.nodeValue.trim();if(s&&D[s])n.nodeValue=n.nodeValue.replace(s,D[s])}}
+const _r=render;render=function(){_r();applyUI()};
+document.addEventListener('change',e=>{if(e.target.id==='vs'){ST.set('ar_voice_'+(CUR||'ar'),e.target.value);pickV();toast('Voix choisie. Appuie sur « Tester la voix ».')}});
+document.addEventListener('keydown',e=>{if(e.target.id==='ai'&&e.key==='Enter'){const q=gv('#ai');e.target.value='';ask(q)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.lock){toast('🔒 Réservé aux abonnés Premium (essai terminé).');tab='premium';render();scrollTo(0,0)}
+ else if(d.th){THEME=d.th;ST.set('ar_th',d.th);document.documentElement.dataset.th=d.th;render()}
+ else if(d.pt){PITCH=Number(d.pt);ST.set('ar_pitch',d.pt);render()}
+ else if(d.ui){UI=d.ui;ST.set('ar_ui',d.ui);render()}
+ else if(d.nat){NAT=d.nat;ST.set('ar_nat',d.nat);const T0=tab;buildLang(CUR);tab=T0;render()}
+ else if(d.pm){PAYM=d.pm;ST.set('ar_pm',d.pm);render()}
+ else if(d.pw){const p=($('#pw')||{}).value||'';if(p.length<6){$('#pwm').textContent='6 caractères minimum.';return}mkfp(uid,p).then(f=>{ST.set('ar_fp',f);render()})}
+ else if(d.pf2){const fp=ST.get('ar_fp');if(!fp){toast('Crée d’abord ton mot de passe (étape 1).');return}const L=['Bonjour, j’ai payé '+PRIX+' pour Savoir d’Or Premium.','Moyen : '+MT[PAYM].n,'Nom : '+gv('#pn'),'Numéro : '+gv('#pt'),'ID transaction : '+gv('#px'),'Mon ID : '+uid,'Empreinte : '+fp];window.open('https://wa.me/'+WA+'?text='+L.map(encodeURIComponent).join('%0A'),'_blank')}
+ else if(d.act2){const c=gv('#cd').replace(/\s+/g,'');verifySig(uid,c).then(ok=>{if(ok){ST.set('ar_sig',c);PREM=true;render()}else $('#msg').textContent=ST.get('ar_fp')?'Code incorrect. Vérifie-le et réessaie.':'Crée d’abord ton mot de passe (étape 1).'})}
+ else if(d.login){const id=gv('#li').toUpperCase(),c=gv('#lc').replace(/\s+/g,'');mkfp(id,gv('#lp')).then(f=>verifySig(id,c,f).then(ok=>{if(ok){uid=id;ST.set('ar_uid',id);ST.set('ar_fp',f);ST.set('ar_sig',c);PREM=true;render();toast('Connecté : Premium actif ⭐')}else $('#lm').textContent='ID, mot de passe ou code incorrect.'}))}
+ else if(d.ask)ask(d.ask)
+ else if(d.send){const q=gv('#ai');$('#ai').value='';ask(q)}
+},true);
+[TAB_AR,TAB_X].forEach(a=>a.splice(a.length-1,0,['assistante','Assistante']));
+verifySig(uid,ST.get('ar_sig')).then(ok=>{if(ok){PREM=true;render()}});
+if(CUR&&LANGS[CUR])buildLang(CUR);else render();
+
+</script></body></html>
